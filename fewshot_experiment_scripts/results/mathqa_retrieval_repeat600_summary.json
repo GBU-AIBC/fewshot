@@ -1,0 +1,2029 @@
+{
+  "models": {
+    "qwen3:1.7b-q4_K_M": {
+      "repeat1": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 205,
+            "accuracy": 0.6833333333333333,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.6972789115646258,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 187,
+            "accuracy": 0.6233333333333333,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.6382252559726962,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 183,
+            "accuracy": 0.61,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.6245733788395904,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 185,
+            "accuracy": 0.6166666666666667,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.6335616438356164,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 182,
+            "accuracy": 0.6066666666666667,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.6254295532646048,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 192,
+            "accuracy": 0.64,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.6597938144329897,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 189,
+            "accuracy": 0.63,
+            "valid_answers": 290,
+            "accuracy_on_valid": 0.6517241379310345,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 196,
+            "accuracy": 0.6533333333333333,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.6644067796610169,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 185,
+            "accuracy": 0.6166666666666667,
+            "valid_answers": 290,
+            "accuracy_on_valid": 0.6379310344827587,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 200,
+            "accuracy": 0.6666666666666666,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.6779661016949152,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 178,
+            "accuracy": 0.5933333333333334,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.6013513513513513,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 33,
+            "harmed": 51
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 32,
+            "harmed": 54
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 35,
+            "harmed": 55
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 34,
+            "harmed": 57
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 50
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 33,
+            "harmed": 49
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 36,
+            "harmed": 45
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 32,
+            "harmed": 52
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 36,
+            "harmed": 41
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 29,
+            "harmed": 56
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 46
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 50
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 32,
+            "harmed": 43
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 33,
+            "harmed": 47
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 42,
+            "harmed": 46
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 40,
+            "harmed": 47
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 39,
+            "harmed": 50
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 42,
+            "harmed": 38
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 34,
+            "harmed": 52
+          }
+        }
+      },
+      "repeat2": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 183,
+            "accuracy": 0.61,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.6224489795918368,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 190,
+            "accuracy": 0.6333333333333333,
+            "valid_answers": 290,
+            "accuracy_on_valid": 0.6551724137931034,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 195,
+            "accuracy": 0.65,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.6701030927835051,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 181,
+            "accuracy": 0.6033333333333334,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.6177474402730375,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 186,
+            "accuracy": 0.62,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.636986301369863,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 197,
+            "accuracy": 0.6566666666666666,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.6746575342465754,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 190,
+            "accuracy": 0.6333333333333333,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.6440677966101694,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 196,
+            "accuracy": 0.6533333333333333,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.6666666666666666,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 187,
+            "accuracy": 0.6233333333333333,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.6317567567567568,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 196,
+            "accuracy": 0.6533333333333333,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.6621621621621622,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 186,
+            "accuracy": 0.62,
+            "valid_answers": 289,
+            "accuracy_on_valid": 0.643598615916955,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 48,
+            "harmed": 41
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 48,
+            "harmed": 36
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 47,
+            "harmed": 49
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 49,
+            "harmed": 46
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 52,
+            "harmed": 38
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 48,
+            "harmed": 41
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 48,
+            "harmed": 35
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 48,
+            "harmed": 44
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 50,
+            "harmed": 37
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 43,
+            "harmed": 40
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 41,
+            "harmed": 47
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 44,
+            "harmed": 45
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 31,
+            "harmed": 46
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 36,
+            "harmed": 46
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 41,
+            "harmed": 40
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 35,
+            "harmed": 41
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 36,
+            "harmed": 45
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 40,
+            "harmed": 40
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 40,
+            "harmed": 50
+          }
+        }
+      },
+      "all600": {
+        "conditions": {
+          "zero": {
+            "n": 600,
+            "correct": 388,
+            "accuracy": 0.6466666666666666,
+            "valid_answers": 588,
+            "accuracy_on_valid": 0.6598639455782312,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 12,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 377,
+            "accuracy": 0.6283333333333333,
+            "valid_answers": 583,
+            "accuracy_on_valid": 0.6466552315608919,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 17,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "correct": 378,
+            "accuracy": 0.63,
+            "valid_answers": 584,
+            "accuracy_on_valid": 0.6472602739726028,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 16,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "correct": 366,
+            "accuracy": 0.61,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.6256410256410256,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "correct": 368,
+            "accuracy": 0.6133333333333333,
+            "valid_answers": 583,
+            "accuracy_on_valid": 0.6312178387650086,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 17,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 389,
+            "accuracy": 0.6483333333333333,
+            "valid_answers": 583,
+            "accuracy_on_valid": 0.6672384219554031,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 17,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "correct": 379,
+            "accuracy": 0.6316666666666667,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.6478632478632479,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "correct": 392,
+            "accuracy": 0.6533333333333333,
+            "valid_answers": 589,
+            "accuracy_on_valid": 0.66553480475382,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "correct": 372,
+            "accuracy": 0.62,
+            "valid_answers": 586,
+            "accuracy_on_valid": 0.6348122866894198,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 14,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "correct": 396,
+            "accuracy": 0.66,
+            "valid_answers": 591,
+            "accuracy_on_valid": 0.6700507614213198,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "correct": 364,
+            "accuracy": 0.6066666666666667,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.6222222222222222,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 81,
+            "harmed": 92
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 80,
+            "harmed": 90
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 82,
+            "harmed": 104
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 83,
+            "harmed": 103
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 89,
+            "harmed": 88
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 81,
+            "harmed": 90
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "improved": 84,
+            "harmed": 80
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 80,
+            "harmed": 96
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 86,
+            "harmed": 78
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 72,
+            "harmed": 96
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 78,
+            "harmed": 93
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 81,
+            "harmed": 95
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 63,
+            "harmed": 89
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 69,
+            "harmed": 93
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 83,
+            "harmed": 86
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 75,
+            "harmed": 88
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 75,
+            "harmed": 95
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 82,
+            "harmed": 78
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 74,
+            "harmed": 102
+          }
+        }
+      }
+    },
+    "qwen3:4b-q4_K_M": {
+      "repeat1": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 227,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.7694915254237288,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 231,
+            "accuracy": 0.77,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.7857142857142857,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 227,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.7773972602739726,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 225,
+            "accuracy": 0.75,
+            "valid_answers": 290,
+            "accuracy_on_valid": 0.7758620689655172,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 225,
+            "accuracy": 0.75,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.7679180887372014,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 229,
+            "accuracy": 0.7633333333333333,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.7842465753424658,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 217,
+            "accuracy": 0.7233333333333334,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.7457044673539519,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 230,
+            "accuracy": 0.7666666666666667,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.777027027027027,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 220,
+            "accuracy": 0.7333333333333333,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.7560137457044673,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 225,
+            "accuracy": 0.75,
+            "valid_answers": 288,
+            "accuracy_on_valid": 0.78125,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 12,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 226,
+            "accuracy": 0.7533333333333333,
+            "valid_answers": 288,
+            "accuracy_on_valid": 0.7847222222222222,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 12,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 25,
+            "harmed": 21
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 26,
+            "harmed": 26
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 24
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 24,
+            "harmed": 26
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 29,
+            "harmed": 27
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 19,
+            "harmed": 29
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 27,
+            "harmed": 24
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 20,
+            "harmed": 27
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 24
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 26,
+            "harmed": 27
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 20,
+            "harmed": 19
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 19,
+            "harmed": 22
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 18,
+            "harmed": 23
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 18,
+            "harmed": 23
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 19,
+            "harmed": 20
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 16,
+            "harmed": 29
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 15,
+            "harmed": 25
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 18,
+            "harmed": 23
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 17,
+            "harmed": 21
+          }
+        }
+      },
+      "repeat2": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 232,
+            "accuracy": 0.7733333333333333,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.7864406779661017,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 239,
+            "accuracy": 0.7966666666666666,
+            "valid_answers": 298,
+            "accuracy_on_valid": 0.802013422818792,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 2,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 237,
+            "accuracy": 0.79,
+            "valid_answers": 298,
+            "accuracy_on_valid": 0.7953020134228188,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 2,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 233,
+            "accuracy": 0.7766666666666666,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.7898305084745763,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 237,
+            "accuracy": 0.79,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.8088737201365188,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 236,
+            "accuracy": 0.7866666666666666,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.8054607508532423,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 237,
+            "accuracy": 0.79,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.8033898305084746,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 242,
+            "accuracy": 0.8066666666666666,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.8231292517006803,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 243,
+            "accuracy": 0.81,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.8293515358361775,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 230,
+            "accuracy": 0.7666666666666667,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.782312925170068,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 233,
+            "accuracy": 0.7766666666666666,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.7871621621621622,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 27,
+            "harmed": 20
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 26,
+            "harmed": 21
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 26,
+            "harmed": 25
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 28,
+            "harmed": 23
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 27,
+            "harmed": 23
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 29,
+            "harmed": 24
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 29,
+            "harmed": 19
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 30,
+            "harmed": 19
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 25,
+            "harmed": 27
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 23,
+            "harmed": 22
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 19,
+            "harmed": 22
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 17,
+            "harmed": 22
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 31
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 27
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 20,
+            "harmed": 26
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 27
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 23,
+            "harmed": 22
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 19,
+            "harmed": 31
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 20,
+            "harmed": 29
+          }
+        }
+      },
+      "all600": {
+        "conditions": {
+          "zero": {
+            "n": 600,
+            "correct": 459,
+            "accuracy": 0.765,
+            "valid_answers": 590,
+            "accuracy_on_valid": 0.7779661016949152,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 470,
+            "accuracy": 0.7833333333333333,
+            "valid_answers": 592,
+            "accuracy_on_valid": 0.793918918918919,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "correct": 464,
+            "accuracy": 0.7733333333333333,
+            "valid_answers": 590,
+            "accuracy_on_valid": 0.7864406779661017,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "correct": 458,
+            "accuracy": 0.7633333333333333,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.7829059829059829,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "correct": 462,
+            "accuracy": 0.77,
+            "valid_answers": 586,
+            "accuracy_on_valid": 0.78839590443686,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 14,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 465,
+            "accuracy": 0.775,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.7948717948717948,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "correct": 454,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 586,
+            "accuracy_on_valid": 0.7747440273037542,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 14,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "correct": 472,
+            "accuracy": 0.7866666666666666,
+            "valid_answers": 590,
+            "accuracy_on_valid": 0.8,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "correct": 463,
+            "accuracy": 0.7716666666666666,
+            "valid_answers": 584,
+            "accuracy_on_valid": 0.7928082191780822,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 16,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "correct": 455,
+            "accuracy": 0.7583333333333333,
+            "valid_answers": 582,
+            "accuracy_on_valid": 0.781786941580756,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 18,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "correct": 459,
+            "accuracy": 0.765,
+            "valid_answers": 584,
+            "accuracy_on_valid": 0.785958904109589,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 16,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 52,
+            "harmed": 41
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 52,
+            "harmed": 47
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 48,
+            "harmed": 49
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 52,
+            "harmed": 49
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 56,
+            "harmed": 50
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 48,
+            "harmed": 53
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "improved": 56,
+            "harmed": 43
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 50,
+            "harmed": 46
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 47,
+            "harmed": 51
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 49,
+            "harmed": 49
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 39,
+            "harmed": 41
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 36,
+            "harmed": 44
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 40,
+            "harmed": 54
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 40,
+            "harmed": 50
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 39,
+            "harmed": 46
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 38,
+            "harmed": 56
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 38,
+            "harmed": 47
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 37,
+            "harmed": 54
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 37,
+            "harmed": 50
+          }
+        }
+      }
+    },
+    "qwen3:8b-q4_K_M": {
+      "repeat1": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 205,
+            "accuracy": 0.6833333333333333,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.7044673539518901,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 235,
+            "accuracy": 0.7833333333333333,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.7966101694915254,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 234,
+            "accuracy": 0.78,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.7986348122866894,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 226,
+            "accuracy": 0.7533333333333333,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.773972602739726,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 227,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 290,
+            "accuracy_on_valid": 0.7827586206896552,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 10,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 227,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 285,
+            "accuracy_on_valid": 0.7964912280701755,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 224,
+            "accuracy": 0.7466666666666667,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.7593220338983051,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 227,
+            "accuracy": 0.7566666666666667,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.7721088435374149,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 225,
+            "accuracy": 0.75,
+            "valid_answers": 296,
+            "accuracy_on_valid": 0.7601351351351351,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 4,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 230,
+            "accuracy": 0.7666666666666667,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.7876712328767124,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 236,
+            "accuracy": 0.7866666666666666,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.8082191780821918,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 45,
+            "harmed": 15
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 44,
+            "harmed": 15
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 16
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 15
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 46,
+            "harmed": 24
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 36,
+            "harmed": 17
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 41,
+            "harmed": 19
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 37,
+            "harmed": 17
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 39,
+            "harmed": 14
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 46,
+            "harmed": 15
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 25,
+            "harmed": 17
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 15
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 21,
+            "harmed": 22
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 21,
+            "harmed": 21
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 25,
+            "harmed": 25
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 22,
+            "harmed": 25
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 20,
+            "harmed": 22
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 23,
+            "harmed": 20
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 30,
+            "harmed": 21
+          }
+        }
+      },
+      "repeat2": {
+        "conditions": {
+          "zero": {
+            "n": 300,
+            "correct": 223,
+            "accuracy": 0.7433333333333333,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.7663230240549829,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 236,
+            "accuracy": 0.7866666666666666,
+            "valid_answers": 294,
+            "accuracy_on_valid": 0.8027210884353742,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 6,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "correct": 237,
+            "accuracy": 0.79,
+            "valid_answers": 292,
+            "accuracy_on_valid": 0.8116438356164384,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 8,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "correct": 246,
+            "accuracy": 0.82,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.8338983050847457,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "correct": 244,
+            "accuracy": 0.8133333333333334,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.8327645051194539,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "correct": 244,
+            "accuracy": 0.8133333333333334,
+            "valid_answers": 293,
+            "accuracy_on_valid": 0.8327645051194539,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 7,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "correct": 234,
+            "accuracy": 0.78,
+            "valid_answers": 289,
+            "accuracy_on_valid": 0.8096885813148789,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "correct": 246,
+            "accuracy": 0.82,
+            "valid_answers": 295,
+            "accuracy_on_valid": 0.8338983050847457,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 5,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "correct": 232,
+            "accuracy": 0.7733333333333333,
+            "valid_answers": 289,
+            "accuracy_on_valid": 0.8027681660899654,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "correct": 233,
+            "accuracy": 0.7766666666666666,
+            "valid_answers": 297,
+            "accuracy_on_valid": 0.7845117845117845,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 3,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "correct": 239,
+            "accuracy": 0.7966666666666666,
+            "valid_answers": 291,
+            "accuracy_on_valid": 0.8213058419243986,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 9,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 38,
+            "harmed": 25
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 38,
+            "harmed": 24
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 41,
+            "harmed": 18
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 38,
+            "harmed": 17
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 35,
+            "harmed": 14
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 33,
+            "harmed": 22
+          },
+          "stratified_pool/fixed": {
+            "n": 300,
+            "improved": 38,
+            "harmed": 15
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 33,
+            "harmed": 24
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 32,
+            "harmed": 22
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 40,
+            "harmed": 24
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 15,
+            "harmed": 25
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 300,
+            "improved": 15,
+            "harmed": 24
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 300,
+            "improved": 17,
+            "harmed": 17
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 300,
+            "improved": 17,
+            "harmed": 19
+          },
+          "random_pool/bm25_mmr": {
+            "n": 300,
+            "improved": 14,
+            "harmed": 16
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 300,
+            "improved": 16,
+            "harmed": 28
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 300,
+            "improved": 14,
+            "harmed": 28
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 300,
+            "improved": 11,
+            "harmed": 24
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 300,
+            "improved": 15,
+            "harmed": 22
+          }
+        }
+      },
+      "all600": {
+        "conditions": {
+          "zero": {
+            "n": 600,
+            "correct": 428,
+            "accuracy": 0.7133333333333334,
+            "valid_answers": 582,
+            "accuracy_on_valid": 0.7353951890034365,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 18,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 471,
+            "accuracy": 0.785,
+            "valid_answers": 589,
+            "accuracy_on_valid": 0.799660441426146,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "correct": 471,
+            "accuracy": 0.785,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.8051282051282052,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "correct": 472,
+            "accuracy": 0.7866666666666666,
+            "valid_answers": 587,
+            "accuracy_on_valid": 0.8040885860306644,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 13,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "correct": 471,
+            "accuracy": 0.785,
+            "valid_answers": 583,
+            "accuracy_on_valid": 0.8078902229845626,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 17,
+            "rerank_fallback": 0
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "correct": 471,
+            "accuracy": 0.785,
+            "valid_answers": 578,
+            "accuracy_on_valid": 0.8148788927335641,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 22,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "correct": 458,
+            "accuracy": 0.7633333333333333,
+            "valid_answers": 584,
+            "accuracy_on_valid": 0.7842465753424658,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 16,
+            "rerank_fallback": 0
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "correct": 473,
+            "accuracy": 0.7883333333333333,
+            "valid_answers": 589,
+            "accuracy_on_valid": 0.8030560271646859,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "correct": 457,
+            "accuracy": 0.7616666666666667,
+            "valid_answers": 585,
+            "accuracy_on_valid": 0.7811965811965812,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 15,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "correct": 463,
+            "accuracy": 0.7716666666666666,
+            "valid_answers": 589,
+            "accuracy_on_valid": 0.7860780984719864,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 11,
+            "rerank_fallback": 0
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "correct": 475,
+            "accuracy": 0.7916666666666666,
+            "valid_answers": 583,
+            "accuracy_on_valid": 0.8147512864493996,
+            "invalid_json": 0,
+            "invalid_schema": 0,
+            "output_limit": 17,
+            "rerank_fallback": 0
+          }
+        },
+        "paired_vs_zero": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 83,
+            "harmed": 40
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 82,
+            "harmed": 39
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 78,
+            "harmed": 34
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 75,
+            "harmed": 32
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 81,
+            "harmed": 38
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 69,
+            "harmed": 39
+          },
+          "stratified_pool/fixed": {
+            "n": 600,
+            "improved": 79,
+            "harmed": 34
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 70,
+            "harmed": 41
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 71,
+            "harmed": 36
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 86,
+            "harmed": 39
+          }
+        },
+        "paired_vs_fixed": {
+          "cluster_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 40,
+            "harmed": 42
+          },
+          "cluster_pool/bm25_top3": {
+            "n": 600,
+            "improved": 37,
+            "harmed": 39
+          },
+          "cluster_pool/vector_rerank": {
+            "n": 600,
+            "improved": 38,
+            "harmed": 39
+          },
+          "cluster_pool/vector_rerank_mmr": {
+            "n": 600,
+            "improved": 38,
+            "harmed": 40
+          },
+          "random_pool/bm25_mmr": {
+            "n": 600,
+            "improved": 39,
+            "harmed": 41
+          },
+          "cluster_pool/bm25_rerank": {
+            "n": 600,
+            "improved": 38,
+            "harmed": 53
+          },
+          "cluster_pool/bm25_rerank_mmr": {
+            "n": 600,
+            "improved": 34,
+            "harmed": 50
+          },
+          "cluster_pool/rrf_rerank": {
+            "n": 600,
+            "improved": 34,
+            "harmed": 44
+          },
+          "cluster_pool/rrf_top3": {
+            "n": 600,
+            "improved": 45,
+            "harmed": 43
+          }
+        }
+      }
+    }
+  },
+  "answer_calls": 14703,
+  "planned_condition_rows": 19800,
+  "completed_condition_rows": 19800
+}

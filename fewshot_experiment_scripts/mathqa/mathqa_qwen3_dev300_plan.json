@@ -1,0 +1,4915 @@
+{
+  "source_sha256": {
+    "train.json": "00e8919347d65dbba9289bf04ed998a6c48dbf451ca909eeb66a35f2419c2bf6",
+    "dev.json": "aeca12424fc8f32d0e35c09b7738986a446c12f110c8071f3cc8913712f04bf3"
+  },
+  "review_sha256": {
+    "mathqa_pilot_review.json": "202ad80bb1b14dad239dd58e169c67de552931b050d2ac2f8dcac5a7342e476e",
+    "mathqa_pilot_extra_5.json": "25fd29b8024ca84803ca657a9e7ceb5a2459678aa7a14d3907aea23a45e88ea6"
+  },
+  "examples": [
+    {
+      "id": "train:9885",
+      "question": "x and y started a business investing rs . 50000 and rs 40000 respectively . in what ratio the profit earned after 2 years be divided between x and y respectively ?",
+      "options": {
+        "A": "3 : 2",
+        "B": "9 : 2",
+        "C": "5 : 4",
+        "D": "1 : 4",
+        "E": "18 : 4"
+      },
+      "answer": "C",
+      "answer_text": "5 : 4",
+      "rationale": "x : y = 50000 : 40000 = 5 : 4 answer : c",
+      "annotated_formula": "divide(50000, 40000)",
+      "linear_formula": "divide(n0,n1)",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "gain"
+    },
+    {
+      "id": "train:23750",
+      "question": "if 20 % of a number = 100 , then 120 % of that number will be ?",
+      "options": {
+        "A": "20",
+        "B": "120",
+        "C": "360",
+        "D": "600",
+        "E": "820"
+      },
+      "answer": "D",
+      "answer_text": "600",
+      "rationale": "let the number x . then , 20 % of x = 100 x = ( 100 * 100 ) / 20 = 500 120 % of x = ( 120 / 100 * 500 ) = 600 . answer : d",
+      "annotated_formula": "divide(multiply(120, 100), 20)",
+      "linear_formula": "multiply(n1,n2)|divide(#0,n0)",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "gain"
+    },
+    {
+      "id": "train:18475",
+      "question": "a gardener grows cabbages in her garden that is in the shape of a square . each cabbage takes 1 square feet of area in her garden . this year , she has increased her output by 199 cabbages as compared to last year . the shape of the area used for growing the cabbages has remained a square in both these years . how many cabbages did she produce this year ?",
+      "options": {
+        "A": "10,000",
+        "B": "11,025",
+        "C": "14,400",
+        "D": "12,696",
+        "E": "can not be determined"
+      },
+      "answer": "A",
+      "answer_text": "10,000",
+      "rationale": "\"let the side for growing cabbages this year be x ft . thus the area is x ^ 2 . let the side for growing cabbages last year be y ft . thus , the area was y ^ 2 . the area would have increased by 199 sq ft as each cabbage takes 1 sq ft space . x ^ 2 - y ^ 2 = 199 ( x + y ) ( x - y ) = 199 199 is a prime number and thus it will be ( 100 + 99 ) * ( 100 - 99 ) . thus x = 100 and y = 99 x ^ 2 = 100 ^ 2 = 10,000 the answer is a .\"",
+      "annotated_formula": "power(add(divide(199, const_2), add(const_0_25, const_0_25)), const_2)",
+      "linear_formula": "add(const_0_25,const_0_25)|divide(n1,const_2)|add(#0,#1)|power(#2,const_2)|",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "geometry"
+    }
+  ],
+  "cases": [
+    {
+      "id": "dev:219",
+      "question": "how is 3 % expressed as a decimal fraction ?",
+      "options": {
+        "A": "0.3",
+        "B": "0.03",
+        "C": "0.003",
+        "D": "0.0003",
+        "E": "3"
+      },
+      "answer": "B",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1740",
+      "question": "the owner of a furniture shop charges his customer 25 % more than the cost price . if a customer paid rs . 1000 for a computer table , then what was the cost price of the computer table ?",
+      "options": {
+        "A": "620",
+        "B": "400",
+        "C": "45",
+        "D": "500",
+        "E": "800"
+      },
+      "answer": "E",
+      "operation_count": 3,
+      "bucket": "2–3",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2279",
+      "question": "how many positive even integers less than 100 contain digits 5 or 9 ?",
+      "options": {
+        "A": "16",
+        "B": "10",
+        "C": "18",
+        "D": "19",
+        "E": "20"
+      },
+      "answer": "B",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:730",
+      "question": "the total age of a and b is 12 years more than the total age of b and c . c is how many year younger than a",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "13",
+        "D": "14",
+        "E": "15"
+      },
+      "answer": "B",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:448",
+      "question": "divide rs . 1700 among a , b and c so that a receives 1 / 3 as much as b and c together and b receives 2 / 3 as a and c together . a ' s share is ?",
+      "options": {
+        "A": "346",
+        "B": "425",
+        "C": "375",
+        "D": "337",
+        "E": "639"
+      },
+      "answer": "B",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:3412",
+      "question": "cheese , bologna , and peanut butter sandwiches were made for a picnic in a ratio of 1 to 7 to 8 . if a total of 80 sandwiches were made , how many bologna sandwiches were made ?",
+      "options": {
+        "A": "15",
+        "B": "30",
+        "C": "35",
+        "D": "42",
+        "E": "48"
+      },
+      "answer": "C",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "other",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1338",
+      "question": "a man goes downstream at 10 kmph , and upstream 8 kmph . the speed of the stream is",
+      "options": {
+        "A": "0 kmph",
+        "B": "4 kmph",
+        "C": "1 kmph",
+        "D": "2.5 kmph",
+        "E": "26 kmph"
+      },
+      "answer": "C",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "physics",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2041",
+      "question": "a is twice as good a workman as b and they took 10 days together to do the work b alone can do it in .",
+      "options": {
+        "A": "25 days",
+        "B": "88 days",
+        "C": "30 days",
+        "D": "11 days",
+        "E": "13 days"
+      },
+      "answer": "C",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "physics",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:3189",
+      "question": "a circular well with a diameter of 4 metres , is dug to a depth of 24 metres . what is the volume of the earth dug out ?",
+      "options": {
+        "A": "32 m 3",
+        "B": "36 m 3",
+        "C": "40 m 3",
+        "D": "44 m 3",
+        "E": "301.6"
+      },
+      "answer": "E",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "geometry",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1984",
+      "question": "if the price of a certain computer increased 30 percent from b dollars to 351 dollars , then 2 b =",
+      "options": {
+        "A": "540",
+        "B": "570",
+        "C": "619",
+        "D": "649",
+        "E": "700"
+      },
+      "answer": "A",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2409",
+      "question": "the diagonal of a rhombus are 70 m and 160 m . its area is :",
+      "options": {
+        "A": "1940",
+        "B": "4800",
+        "C": "5600",
+        "D": "5200",
+        "E": "5000"
+      },
+      "answer": "C",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "geometry",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:749",
+      "question": "if ( a + b ) = 12 , ( b + c ) = 9 and ( c + d ) = 3 , what is the value of ( a + d ) ?",
+      "options": {
+        "A": "16 .",
+        "B": "8 .",
+        "C": "7 .",
+        "D": "6 .",
+        "E": "- 2 ."
+      },
+      "answer": "D",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2559",
+      "question": "which expression is the greatest ?",
+      "options": {
+        "A": "3252 / 3257",
+        "B": "3456 / 3461",
+        "C": "3591 / 3596",
+        "D": "3346 / 3351",
+        "E": "3453 / 3458"
+      },
+      "answer": "C",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:3433",
+      "question": "if | 5 x - 20 | = 100 , then find the sum of the values of x ?",
+      "options": {
+        "A": "1",
+        "B": "- 2",
+        "C": "8",
+        "D": "- 3",
+        "E": "4"
+      },
+      "answer": "C",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1286",
+      "question": "find the area of a parallelogram with base 26 cm and height 16 cm ?",
+      "options": {
+        "A": "297 cm 2",
+        "B": "384 cm 2",
+        "C": "672 cm 2",
+        "D": "416 cm 2",
+        "E": "286 cm 2"
+      },
+      "answer": "D",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "geometry",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2407",
+      "question": "workers at a campaign office have 3000 fliers to send out . if they send out 1 / 5 of them in the morning and 1 / 4 of the remaining ones out during the afternoon , how many are left for the next day ?",
+      "options": {
+        "A": "1800",
+        "B": "800",
+        "C": "1100",
+        "D": "1200",
+        "E": "1900"
+      },
+      "answer": "A",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "physics",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:47",
+      "question": "a customer went to a shop and paid a total of $ 30 , out of which 90 cents was for sales tax on taxable purchases . if the tax rate was 6 % , then what was the cost of the tax free items ?",
+      "options": {
+        "A": "$ 12.70",
+        "B": "$ 13.20",
+        "C": "$ 14.10",
+        "D": "$ 15.60",
+        "E": "$ 16.80"
+      },
+      "answer": "C",
+      "operation_count": 3,
+      "bucket": "2–3",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:3333",
+      "question": "after replacing an old member by a new member , it was found that the average age of 5 members of a club is the same as it was 3 years ago . what is the difference between the ages of the replaced and the new member ?",
+      "options": {
+        "A": "12",
+        "B": "13",
+        "C": "14",
+        "D": "15",
+        "E": "16"
+      },
+      "answer": "D",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:4274",
+      "question": "a trader mixes 80 kg of tea at 15 per kg with 20 kg of tea at cost price of 20 per kg . in order to earn a profit of 25 % , what should be the sale price of the mixed tea ?",
+      "options": {
+        "A": "23.75",
+        "B": "22",
+        "C": "20",
+        "D": "19.20",
+        "E": "none of these"
+      },
+      "answer": "C",
+      "operation_count": 8,
+      "bucket": "4+",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:3463",
+      "question": "what is the sum of the first 23 natural numbers ( starting from 1 ) ?",
+      "options": {
+        "A": "256",
+        "B": "266",
+        "C": "276",
+        "D": "286",
+        "E": "296"
+      },
+      "answer": "C",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:261",
+      "question": "if a sum of money doubles itself in 10 years at simple interest , the ratepercent per annum is",
+      "options": {
+        "A": "10",
+        "B": "12.5",
+        "C": "13",
+        "D": "13.5",
+        "E": "14"
+      },
+      "answer": "A",
+      "operation_count": 3,
+      "bucket": "2–3",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2727",
+      "question": "find the greatest number that will divide 205 , 626 and 588 leaving 5 , 6 and 8 as remainders respectively",
+      "options": {
+        "A": "19",
+        "B": "17",
+        "C": "13",
+        "D": "9",
+        "E": "20"
+      },
+      "answer": "E",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1252",
+      "question": "if 15 % of 30 % of 50 % of a number is 108 , then what is the number ?",
+      "options": {
+        "A": "4000",
+        "B": "3050",
+        "C": "4400",
+        "D": "4800",
+        "E": "none of these"
+      },
+      "answer": "D",
+      "operation_count": 6,
+      "bucket": "4+",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:101",
+      "question": "( 212 + 222 + 232 + . . . + 302 ) = ?",
+      "options": {
+        "A": "385",
+        "B": "2485",
+        "C": "2570",
+        "D": "3255",
+        "E": "none"
+      },
+      "answer": "C",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1703",
+      "question": "the average of 7 numbers is 24 . if each number be multiplied by 5 . find the average of new set of numbers ?",
+      "options": {
+        "A": "110",
+        "B": "122",
+        "C": "120",
+        "D": "125",
+        "E": "145"
+      },
+      "answer": "C",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2695",
+      "question": "a and b invests rs . 10000 each , a investing for 6 months and b investing for all the 12 months in the year . if the total profit at the end of the year is rs . 24000 , find their shares ?",
+      "options": {
+        "A": "8000 , 16000",
+        "B": "1599,2000",
+        "C": "7290,3000",
+        "D": "15000,4000",
+        "E": "72821,5000"
+      },
+      "answer": "A",
+      "operation_count": 2,
+      "bucket": "2–3",
+      "category": "gain",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:4023",
+      "question": "excluding stoppages , the average speed of a bus is 60 km / hr and including stoppages , the average speed of the bus is 15 km / hr . for how many minutes does the bus stop per hour ?",
+      "options": {
+        "A": "22",
+        "B": "88",
+        "C": "77",
+        "D": "20",
+        "E": "45"
+      },
+      "answer": "E",
+      "operation_count": 4,
+      "bucket": "4+",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:2832",
+      "question": "a family pays $ 800 per year for an insurance plan that pays 70 percent of the first $ 1,000 in expenses and 100 percent of all medical expenses thereafter . in any given year , the total amount paid by the family will equal the amount paid by the plan when the family ' s medical expenses total how much ?",
+      "options": {
+        "A": "$ 1,000",
+        "B": "$ 1,200",
+        "C": "$ 1,400",
+        "D": "$ 1,800",
+        "E": "$ 2,200"
+      },
+      "answer": "C",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:150",
+      "question": "what is the median of a set of consecutive integers if the sum of nth number from the beginning and nth number from the end is 110 ?",
+      "options": {
+        "A": "10",
+        "B": "25",
+        "C": "55",
+        "D": "75",
+        "E": "100"
+      },
+      "answer": "C",
+      "operation_count": 1,
+      "bucket": "1",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:685",
+      "question": "if a person walks at 25 km / hr instead of 10 km / hr , he would have walked 20 km more . the actual distance traveled by him is :",
+      "options": {
+        "A": "50 km",
+        "B": "56 km",
+        "C": "13.3 km",
+        "D": "70 km",
+        "E": "80 km"
+      },
+      "answer": "C",
+      "operation_count": 3,
+      "bucket": "2–3",
+      "category": "general",
+      "cohort": "pilot30"
+    },
+    {
+      "id": "dev:1055",
+      "question": "5 20 380 144020 ?",
+      "options": {
+        "A": "20741616380",
+        "B": "20841616380",
+        "C": "21741616380",
+        "D": "22741616380",
+        "E": "20791616380"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3491",
+      "question": "how many seconds will a 450 metre long train take to cross a man running with a speed of 6 km / hr in the direction of the moving train if the speed of the train is 60 km / hr ?",
+      "options": {
+        "A": "25",
+        "B": "30",
+        "C": "40",
+        "D": "45",
+        "E": "60"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:991",
+      "question": "the purchase price of an article is $ 48 . in order to include 5 % of cost for overhead and to provide $ 12 of net profit , the markup should be",
+      "options": {
+        "A": "15 %",
+        "B": "25 %",
+        "C": "30 %",
+        "D": "40 %",
+        "E": "45 %"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2517",
+      "question": "a man can row 24 kmph in still water . it takes him thrice as long to row up as to row down the river . find the rate of the stream ?",
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "18",
+        "D": "15",
+        "E": "20"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:846",
+      "question": "martin bought 10 concert tickets , some at the full price of $ 2.00 per ticket , and some at a discounted price of $ 1.60 per ticket . if he spent a total of $ 18.80 , how many discounted tickets did he buy ?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6",
+        "E": "7"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4295",
+      "question": "a sum of money at simple interest amounts to $ 645 in 3 years and to $ 690 in 4 years . the sum is :",
+      "options": {
+        "A": "$ 153",
+        "B": "$ 510",
+        "C": "$ 598",
+        "D": "$ 549",
+        "E": "$ 675"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3691",
+      "question": "if x < y < z and y - x > 11 , where x is an even integer and y and z are odd integers , what is the least possible value of z - x ?",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "8",
+        "D": "9",
+        "E": "15"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:218",
+      "question": "the area of a square field is 625 km 2 . how long will it take for a horse to run around at the speed of 25 km / h ?",
+      "options": {
+        "A": "12 h",
+        "B": "10 h",
+        "C": "8 h",
+        "D": "4 h",
+        "E": "none of these"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "geometry",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:742",
+      "question": "the number of boxes in a warehouse can be divided evenly into 7 equal shipments by boat or 28 equal shipments by truck . what is the smallest number of boxes that could be in the warehouse ?",
+      "options": {
+        "A": "28",
+        "B": "33",
+        "C": "54",
+        "D": "81",
+        "E": "162"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3874",
+      "question": "what is the square root of 121 ?",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "16",
+        "D": "18",
+        "E": "25"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3743",
+      "question": "the average of first 10 odd numbers is ?",
+      "options": {
+        "A": "22",
+        "B": "10",
+        "C": "98",
+        "D": "66",
+        "E": "88"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3908",
+      "question": "a worker is paid a regular rate of rs . 30 for completing a survey . the worker completes 100 surveys per week . for any survey involving the use of her cellphone , she is paid at a rate of that is 20 % higher than her regular rate . if she completed 50 surveys involving the use of her cellphone , how much did she get that week ?",
+      "options": {
+        "A": "2200",
+        "B": "1100",
+        "C": "2500",
+        "D": "2800",
+        "E": "3300"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4395",
+      "question": "two trains leave a station traveling the same direction . train a leaves the station traveling at a constant speed of 60 mph , and train b leaves the station traveling at a constant speed of 80 mph . if both trains maintain constant speeds , in how many minutes will train b overtake train a if train a left 40 minutes prior to train b ?",
+      "options": {
+        "A": "90",
+        "B": "100",
+        "C": "110",
+        "D": "120",
+        "E": "130"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1907",
+      "question": "the floor of a rectangular room is 18 m long and 12 m wide . the room is surrounded by a veranda of width 2 m on all its sides . the area of the veranda is :",
+      "options": {
+        "A": "124 m 2",
+        "B": "126 m 2",
+        "C": "136 m 2",
+        "D": "158 m 2",
+        "E": "none of these"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "geometry",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2339",
+      "question": "the ratio of number of boys and girls in a school is 2 : 5 . if there are 350 students in the school , find the number of girls in the school ?",
+      "options": {
+        "A": "150",
+        "B": "250",
+        "C": "300",
+        "D": "370",
+        "E": "280"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1878",
+      "question": "excluding stoppages , the speed of a train is 45 kmph and including stoppages it is 31 kmph . of how many minutes does the train stop per hour ?",
+      "options": {
+        "A": "18.6",
+        "B": "27",
+        "C": "12",
+        "D": "121",
+        "E": "28"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3544",
+      "question": "bag a contains red , white and blue marbles such that the red to white marble ratio is 1 : 3 and the white to blue marble ratio is 2 : 3 . bag b contains red and white marbles in the ratio of 1 : 4 . together , the two bags contain 26 white marbles . how many red marbles could be in bag a ?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "4",
+        "D": "2",
+        "E": "8"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3240",
+      "question": "a man can row upstream at 25 kmph and downstream at 45 kmph , and then find the speed of the man in still water ?",
+      "options": {
+        "A": "11",
+        "B": "77",
+        "C": "30",
+        "D": "88",
+        "E": "35"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3319",
+      "question": "andrew purchased 8 kg of grapes at the rate of 70 per kg and 9 kg of mangoes at the rate of 55 per kg . how much amount did he pay to the shopkeeper ?",
+      "options": {
+        "A": "1000",
+        "B": "1055",
+        "C": "1060",
+        "D": "1075",
+        "E": "1080"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:324",
+      "question": "there is one 4 - digit whole number n , such that the last 4 digits of n 2 are in fact the original number n",
+      "options": {
+        "A": "8476",
+        "B": "7376",
+        "C": "9376",
+        "D": "7378",
+        "E": "9466"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 8,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1524",
+      "question": "find the sum of divisors of 544 which are perfect squares .",
+      "options": {
+        "A": "32",
+        "B": "64",
+        "C": "42",
+        "D": "21",
+        "E": "none of these"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "geometry",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1713",
+      "question": "the average of numbers 0.34204 , 0.34203 , 0.34202 and 0.34201 is ?",
+      "options": {
+        "A": "0.34202",
+        "B": "0.34204",
+        "C": "0.342022",
+        "D": "0.342025",
+        "E": "none"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4261",
+      "question": "there is 60 % increase in an amount in 6 years at si . what will be the ci of rs . 12,000 after 3 years at the same rate ?",
+      "options": {
+        "A": "2372",
+        "B": "2572",
+        "C": "4542",
+        "D": "2343",
+        "E": "3972"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 11,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1123",
+      "question": "a sum of money becomes 7 / 6 of itself in 7 years at a certain rate of simple interest . the rate per annum is ?",
+      "options": {
+        "A": "50 / 13",
+        "B": "50 / 17",
+        "C": "50 / 19",
+        "D": "50 / 21",
+        "E": "50 / 23"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3584",
+      "question": "some of 45 % - intensity red paint is replaced with 25 % solution of red paint such that the new paint intensity is 40 % . what fraction of the original paint was replaced ?",
+      "options": {
+        "A": "2 / 5",
+        "B": "1 / 4",
+        "C": "1 / 5",
+        "D": "1 / 7",
+        "E": "2 / 3"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:907",
+      "question": "the positive value of x that satisfies the equation ( 3 + 2 x ) ^ 5 = ( 1 + 3 x ) ^ 4 is between bunuel , can you please explain this one ?",
+      "options": {
+        "A": "0 and 0.5",
+        "B": "0.5 and 1",
+        "C": "1 and 1.5",
+        "D": "1.5 and 2",
+        "E": "2 and 2.5"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1728",
+      "question": "the cost of 2 chairs and 3 tables is rs . 1400 . the cost of 3 chairs and 2 tables is rs . 1200 . the cost of each table is more than that of each chair by ?",
+      "options": {
+        "A": "228",
+        "B": "287",
+        "C": "277",
+        "D": "188",
+        "E": "200"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 11,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:873",
+      "question": "17 balls are numbered 1 to 17 . a ball is drawn and then another ball is drawn without replacement . what is the probability that both balls have even numbers ?",
+      "options": {
+        "A": "1 / 7",
+        "B": "3 / 14",
+        "C": "5 / 23",
+        "D": "7 / 34",
+        "E": "9 / 41"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3663",
+      "question": "tim came second in math . when his mother asked him how much he had scored , he answered that he got the sum of the first 12 even numbers . his mother immediately worked out the answer . how much had he scored in math ?",
+      "options": {
+        "A": "156",
+        "B": "146",
+        "C": "158",
+        "D": "187",
+        "E": "160"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:960",
+      "question": "after successive discounts of 20 % , 10 % and 5 % a certain good is sold for rs . 6700 . find the actual price of the good .",
+      "options": {
+        "A": "s . 6000",
+        "B": "s . 9000",
+        "C": "s . 10800",
+        "D": "s . 9795",
+        "E": "s . 9980"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 9,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1183",
+      "question": "a lion chases a pony 7 hours after the pony runs . lion takes 8 hours to reach the pony . if the average speed of the lion is 49 kmph , what s the average speed of the pony ?",
+      "options": {
+        "A": "28.3 kmph",
+        "B": "29.8 kmph",
+        "C": "28.4 kmph",
+        "D": "29.5 kmph",
+        "E": "29.4 kmph"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4400",
+      "question": "arjun started a business with rs . 10,000 and is joined afterwards by anoop with rs . 40 , 000 . after how many months did anoop join if the profits at the end of the year are divided equally ?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6",
+        "E": "9"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1086",
+      "question": "jim â € ™ s taxi service charges an initial fee of $ 2.5 at the beginning of a trip and an additional charge of $ 0.35 for each 2 / 5 of a mile traveled . what is the total charge for a trip of 3.6 miles ?",
+      "options": {
+        "A": "$ 3.15",
+        "B": "$ 4.45",
+        "C": "$ 4.80",
+        "D": "$ 5.65",
+        "E": "$ 5.40"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3969",
+      "question": "how many integers between 324,805 and 458,705 have tens digit 2 and units digit 3 ?",
+      "options": {
+        "A": "1,352",
+        "B": "1,359",
+        "C": "1,329",
+        "D": "1,349",
+        "E": "1,348"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:706",
+      "question": "a , b , c can complete a piece of work in 25 , 5,10 days . working together , they complete the same work in how many days ?",
+      "options": {
+        "A": "2",
+        "B": "4 / 5",
+        "C": "50 / 17",
+        "D": "10",
+        "E": "24 / 7"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 8,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1296",
+      "question": "the length of a rectangular floor is more than its breadth by 200 % . if rs . 300 is required to paint the floor at the rate of rs . 5 per sq m , then what would be the length of the floor ?",
+      "options": {
+        "A": "65",
+        "B": "13.42",
+        "C": "18",
+        "D": "16",
+        "E": "14"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3497",
+      "question": "a train passes a station platform in 30 sec and a man standing on the platform in 20 sec . if the speed of the train is 54 km / hr . what is the length of the platform ?",
+      "options": {
+        "A": "120 m",
+        "B": "240 m",
+        "C": "168 m",
+        "D": "75 m",
+        "E": "60 m"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:697",
+      "question": "what is the greatest integer m for which the number 50 ! / 10 ^ m is an integer ?",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "10",
+        "D": "11",
+        "E": "12"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2097",
+      "question": "if a / b = 4 / 3 , then ( 3 a + 2 b ) / ( 3 a - 2 b ) = ?",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "5",
+        "D": "- 1",
+        "E": "none"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:728",
+      "question": "when sold at a 70 % discount , a sweater nets the merchant a 40 % profit on the wholesale cost at which he initially purchased the item . by what % is the sweater marked up from wholesale at its normal retail price ?",
+      "options": {
+        "A": "20 %",
+        "B": "40 %",
+        "C": "50 %",
+        "D": "60 %",
+        "E": "78.58 %"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1592",
+      "question": "given that 268 * 74 = 19832 , find the values of 2.68 * 0.74 .",
+      "options": {
+        "A": "1.9328",
+        "B": "1.9832",
+        "C": "1.9823",
+        "D": "1.9382",
+        "E": "none of them"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4158",
+      "question": "4 dice are thrown simultaneously on the board . find the probability show the same face ?",
+      "options": {
+        "A": "2 / 113",
+        "B": "1 / 215",
+        "C": "1 / 216",
+        "D": "3 / 113",
+        "E": "4 / 113"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "probability",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1848",
+      "question": "a tourist does not have to pay tax on the first $ 600 of goods he purchases in country b , but does have to pay a 7 percent tax on the portion of the total value that is in excess of $ 600 . what tax must be paid by a tourist if he buys goods with a total value of $ 1720 ?",
+      "options": {
+        "A": "$ 54.00",
+        "B": "$ 78.40",
+        "C": "$ 90.00",
+        "D": "$ 100.80",
+        "E": "$ 154.80"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1831",
+      "question": "if a - b = 3 and a ^ 2 + b ^ 2 = 29 , find the value of ab .",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "12",
+        "D": "14",
+        "E": "15"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2626",
+      "question": "how many integers are between 6 and 74 / 5 , inclusive ?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7",
+        "E": "9"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1503",
+      "question": "what is the length of a bridge ( in meters ) , which a train 156 meters long and travelling at 45 km / h can cross in 30 seconds ?",
+      "options": {
+        "A": "203",
+        "B": "211",
+        "C": "219",
+        "D": "227",
+        "E": "235"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:669",
+      "question": ". in digging a pond 20 m * 10 m * 5 m the volumes of the soil extracted will be ?",
+      "options": {
+        "A": "3323",
+        "B": "1000",
+        "C": "2877",
+        "D": "2992",
+        "E": "7111"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3496",
+      "question": "three pipes , a , b , & c are attached to a tank . a & b can fill it in 20 & 30 minutes respectively while c can empty it in 20 minutes . if a , b & c are kept open successively for 1.5 minute each , how soon will the tank be filled ?",
+      "options": {
+        "A": "2 hours",
+        "B": "4 hours",
+        "C": "5 hours",
+        "D": "2 hours 15 min",
+        "E": "3 hours"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3408",
+      "question": "the average of the marks of 25 students in a class is 70 . if the marks of each student are doubled , find the new average ?",
+      "options": {
+        "A": "140",
+        "B": "100",
+        "C": "85",
+        "D": "160",
+        "E": "190"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3085",
+      "question": "a shopkeeper buys mangoes at the rate of 5 a rupee and sells them at 2 a rupee . find his net profit or loss percent ?",
+      "options": {
+        "A": "34 %",
+        "B": "30 %",
+        "C": "50 %",
+        "D": "150 %",
+        "E": "33 %"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:450",
+      "question": "what is the x - intercept of a line that passes through the point ( 3 , 4 ) and has a slope of 2 ?",
+      "options": {
+        "A": "- 2",
+        "B": "- 1",
+        "C": "0",
+        "D": "1",
+        "E": "2"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1821",
+      "question": "for a certain art exhibit , a museum sold admission tickets to a group of 30 people every 5 minutes from 9 : 00 in the morning to 4 : 55 in the afternoon , inclusive . the price of a regular admission ticket was $ 10 and the price of a student ticket was $ 6 . if on one day 3 times as many regular admission tickets were sold as student tickets , what was the total revenue from ticket sales that day ?",
+      "options": {
+        "A": "$ 24960",
+        "B": "$ 25920",
+        "C": "$ 28080",
+        "D": "$ 28500",
+        "E": "$ 29160"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 11,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2987",
+      "question": "if log 2 = 0.3010 and log 3 = 0.4771 then the value of log 4.5 is :",
+      "options": {
+        "A": "0.6532",
+        "B": "0.7727",
+        "C": "0.3266",
+        "D": "0.3796",
+        "E": "none of these"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1875",
+      "question": "the compound ratio of 7 : 6 , 3 : 2 and 4 : 5 ?",
+      "options": {
+        "A": "7 : 5",
+        "B": "1 : 87",
+        "C": "1 : 6",
+        "D": "1 : 9",
+        "E": "1 : 2"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2546",
+      "question": "if | x - 9 | = 3 x , then x = ?",
+      "options": {
+        "A": "1.5",
+        "B": "3.1",
+        "C": "4.5",
+        "D": "- 2.25",
+        "E": "- 4.5"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1453",
+      "question": "the center of a circle lies on the origin of the coordinate plane . if a point ( x , y ) is randomly selected inside of the circle , what is the probability that y > x or x > 0 ?",
+      "options": {
+        "A": "7 / 8",
+        "B": "5 / 6",
+        "C": "3 / 8",
+        "D": "1 / 2",
+        "E": "3 / 4"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3949",
+      "question": "a shopkeeper loses 15 % , if an article is sold for rs . 102 . what should be the selling price of the article to gain 20 % ?",
+      "options": {
+        "A": "rs . 146",
+        "B": "rs . 144",
+        "C": "rs . 129",
+        "D": "rs . 123",
+        "E": "rs . 128"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3057",
+      "question": "hcf and lcm two numbers are 16 and 396 respectively . if one of the numbers is 36 , then the other number is ?",
+      "options": {
+        "A": "36",
+        "B": "66",
+        "C": "132",
+        "D": "176",
+        "E": "364"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4019",
+      "question": "in a class of 32 students , 2 students did not borrow any books from the library , 12 students each borrowed 1 book , 10 students each borrowed 2 books , and the rest borrowed at least 3 books . if the average number of books per student was 2 , what is the maximum number of books any single student could have borrowed ?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "8",
+        "D": "11",
+        "E": "15"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 11,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:465",
+      "question": "what is the least number which should be added to 2597 so that the sum is exactly divisible by 5 , 6 , 4 , and 3 ?",
+      "options": {
+        "A": "17",
+        "B": "23",
+        "C": "26",
+        "D": "35",
+        "E": "43"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3399",
+      "question": "for all even integers n , h ( n ) is defined to be the sum of the even integers between 2 and n , inclusive . what is the value of h ( 20 ) / h ( 10 ) ?",
+      "options": {
+        "A": "1.8",
+        "B": "60",
+        "C": "6",
+        "D": "18",
+        "E": "3"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 13,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2489",
+      "question": "seller selling an apple for rs . 18 , a seller loses 1 / 6 th of what it costs him . the cp of the apple is ?",
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "19",
+        "D": "18",
+        "E": "20"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4181",
+      "question": "a trader sells 85 meters of cloth for rs . 8500 at the profit of rs . 15 per metre of cloth . what is the cost price of one metre of cloth ?",
+      "options": {
+        "A": "rs . 80",
+        "B": "rs . 85",
+        "C": "rs . 90",
+        "D": "rs . 95",
+        "E": "none of these"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3675",
+      "question": "an article is bought for rs . 805 and sold for rs . 900 , find the gain percent ?",
+      "options": {
+        "A": "12.8 %",
+        "B": "17.8 %",
+        "C": "15.8 %",
+        "D": "11.8 %",
+        "E": "14.8 %"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:299",
+      "question": "the lcm of two numbers is 2310 and hcf is 55 . if one of the numbers is 210 . then what is the other number ?",
+      "options": {
+        "A": "715",
+        "B": "825",
+        "C": "330",
+        "D": "605",
+        "E": "465"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4396",
+      "question": "if the average of 5 positive integers is 50 and the difference between the largest and the smallest of these 5 numbers is 10 , what is the maximum value possible for the largest of these 5 integers ?",
+      "options": {
+        "A": "50",
+        "B": "58",
+        "C": "49",
+        "D": "48",
+        "E": "44"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2361",
+      "question": "one - third of 1206 is what percent of 162 ?",
+      "options": {
+        "A": "324.11",
+        "B": "300.12",
+        "C": "248.14",
+        "D": "none of these",
+        "E": "can not be determined"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3884",
+      "question": "a student was asked to find 4 / 5 of a number . but the student divided the number by 4 / 5 , thus the student got 27 more than the correct answer . find the number .",
+      "options": {
+        "A": "40",
+        "B": "50",
+        "C": "60",
+        "D": "70",
+        "E": "80"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:788",
+      "question": "if 42.12 = k ( 14 + m / 50 ) , where k and m are positive integers and m < 50 , then what is the value of k + m ?",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "8",
+        "D": "9",
+        "E": "10"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1744",
+      "question": "a farmer has an apple orchard consisting of fuji and gala apple trees . due to high winds this year 10 % of his trees cross pollinated . the number of his trees that are pure fuji plus the cross - pollinated ones totals 153 , while 3 / 4 of all his trees are pure fuji . how many of his trees are pure gala ?",
+      "options": {
+        "A": "22",
+        "B": "33",
+        "C": "55",
+        "D": "27",
+        "E": "88"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:240",
+      "question": "the length of the bridge , which a train 155 metres long and travelling at 45 km / hr can cross in 30 seconds , is ?",
+      "options": {
+        "A": "76 m",
+        "B": "178 m",
+        "C": "220 m",
+        "D": "187 m",
+        "E": "176 m"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4271",
+      "question": "in what time will two trains cross each other completely , which are running on the same parallel lines in opposite directions , each train running with a speed of 90 kmph being 160 m and 140 m in length respectively ?",
+      "options": {
+        "A": "5.6 sec",
+        "B": "6.2 sec",
+        "C": "6.0 sec",
+        "D": "7.2 sec",
+        "E": "6.8 sec"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2950",
+      "question": "two mba admissions committees are to be formed randomly from 6 second year mbas with 3 members each . what is the probability that jane will be on the same committee as albert ?",
+      "options": {
+        "A": "12 %",
+        "B": "20 %",
+        "C": "33 %",
+        "D": "40 %",
+        "E": "50 %"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "probability",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2127",
+      "question": "if x , y , and z are positive integers , and 3 x = 5 y = 6 z , then the least possible value of x + y + z is",
+      "options": {
+        "A": "21",
+        "B": "28",
+        "C": "37",
+        "D": "42",
+        "E": "60"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 8,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1492",
+      "question": "of 60 children , 30 are happy , 10 are sad , and 20 are neither happy nor sad . there are 19 boys and 41 girls . if there are 6 happy boys and 4 sad girls , how many boys are neither happy nor sad ?",
+      "options": {
+        "A": "2",
+        "B": "7",
+        "C": "6",
+        "D": "8",
+        "E": "10"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2021",
+      "question": "simplify : 3005 - 3000 + 10",
+      "options": {
+        "A": "2505",
+        "B": "2509",
+        "C": "2705",
+        "D": "2508",
+        "E": "none of them"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1413",
+      "question": "in a dance competition the points in each round for the first , second , third and fourth position were 10050 , 2010 . no other points were given . ashita participated in several rounds in the competition and the product of her score was 50000 . in how many rounds did she participate ?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "5",
+        "E": "can not be determined"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1110",
+      "question": "a can do a work in 15 days and b in 20 days . if they work on it together for 7 days , then the fraction of the work that is left is",
+      "options": {
+        "A": "8 / 17",
+        "B": "7 / 15",
+        "C": "3 / 15",
+        "D": "8 / 15",
+        "E": "11 / 60"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2079",
+      "question": "a set s = { x , - 8 , - 5 , - 1 , 1 , 6 , 9 , y } with elements arranged in increasing order . if the median and the mean of the set are the same , what is the value of | x | - | y | ?",
+      "options": {
+        "A": "- 1",
+        "B": "can not be determined",
+        "C": "1",
+        "D": "0",
+        "E": "2"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:578",
+      "question": "a lent rs . 5000 to b for 2 years and rs . 3000 to c for 4 years on simple interest at the same rate of interest and received rs . 1540 in all from both of them as interest . the rate of interest per annum is ?",
+      "options": {
+        "A": "7 %",
+        "B": "12 %",
+        "C": "74 %",
+        "D": "10 %",
+        "E": "45 %"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2145",
+      "question": "a and b are two multiples of 14 , and q is the set of consecutive integers between a and b , inclusive . if q contains 12 multiples of 14 , how many multiples of 7 are there in q ?",
+      "options": {
+        "A": "20",
+        "B": "21",
+        "C": "22",
+        "D": "23",
+        "E": "24"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3474",
+      "question": "according to the formula f = 9 / 5 ( c ) + 32 , if the temperature in degrees farenheit ( f ) increases by 26 , by how much does the temperature in degrees celsius ( c ) increase ?",
+      "options": {
+        "A": "9",
+        "B": "14.44",
+        "C": "47",
+        "D": "48 3 / 5",
+        "E": "59"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3828",
+      "question": "in one hour , a boat goes 7 km along the steram and 5 km against the stream . the speed of the boat in still waer ( in km / hr ) is :",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "6",
+        "D": "12",
+        "E": "15"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:986",
+      "question": "if a , b , c , d , e and f are integers and ( ab + cdef ) < 0 , then what is the maximum number d of integers that can be negative ?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5",
+        "E": "6"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1072",
+      "question": "the h . c . f . of two numbers is 20 and the other two factors of their l . c . m . are 13 and 14 . the larger of the two numbers is :",
+      "options": {
+        "A": "276",
+        "B": "280",
+        "C": "322",
+        "D": "345",
+        "E": "354"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1778",
+      "question": "how many integers from 0 to 56 , inclusive , have a remainder of 1 when divided by 3 ?",
+      "options": {
+        "A": "15",
+        "B": "16",
+        "C": "17",
+        "D": "18",
+        "E": "19"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2513",
+      "question": "the average of 10 numbers is 0 . in those 10 , at the least , how many may be greater than or equal to zero ?",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "5"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4430",
+      "question": "two goods trains each 75 m long are running in opposite directions on parallel tracks . their speeds are 45 km / hr and 30 km / hr respectively . find the time taken by the slower train to pass the driver of the faster one ?",
+      "options": {
+        "A": "2.3 sec",
+        "B": "4.2 sec",
+        "C": "48 sec",
+        "D": "7.2 sec",
+        "E": "9 sec"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:432",
+      "question": "points a , b , c , and d , in that order , lie on a line . if ab = 3 cm , ac = 4 cm , and bd = 8 cm , what is cd , in centimeters ?",
+      "options": {
+        "A": "7",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4224",
+      "question": "a train moves with a speed of 162 kmph . its speed in metres per second is",
+      "options": {
+        "A": "10.8",
+        "B": "18",
+        "C": "30",
+        "D": "38.8",
+        "E": "45"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:252",
+      "question": "the average age of 36 students in a group is 18 years . when teacher ' s age is included to it , the average increases by one . what is the teacher ' s age in years ?",
+      "options": {
+        "A": "35 years",
+        "B": "55 years",
+        "C": "51 years",
+        "D": "54 years",
+        "E": "none of these"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3191",
+      "question": "if 7 spiders make 7 webs in 7 days , then how many days are needed for 1 spider to make 1 web ?",
+      "options": {
+        "A": "1",
+        "B": "7",
+        "C": "3",
+        "D": "14",
+        "E": "16"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3838",
+      "question": "marginal cost is the cost of increasing the quantity produced ( or purchased ) by one unit . if the fixed cost for n products is $ 12,000 and the marginal cost is $ 200 , and the total cost is $ 16,000 , what is the value of n ?",
+      "options": {
+        "A": "20",
+        "B": "50",
+        "C": "60",
+        "D": "80",
+        "E": "100"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:4473",
+      "question": "for what value of x , is | x – 3 | + | x + 1 | + | x | = 8 ?",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "- 3",
+        "D": "4",
+        "E": "- 2"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3631",
+      "question": "find value for x from below equation ? x + 1 = - 3",
+      "options": {
+        "A": "1",
+        "B": "- 4",
+        "C": "- 1",
+        "D": "2",
+        "E": "3"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:334",
+      "question": "count the numbers between 10 - 99 which yield a remainder of 5 when divided by 8 and also yield a remainder of 1 when divided by 6 ?",
+      "options": {
+        "A": "one",
+        "B": "three",
+        "C": "two",
+        "D": "five",
+        "E": "four"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3054",
+      "question": "a placed 3 sheets with two carbons to get two extra copies of the original . then he decided to get more carbon copies and folded the paper in such a way that the upper half of the sheets were on top of the lower half . then he typed . how many carbon copies did he get ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2328",
+      "question": "in δ pqs above , if pq = 2 and ps = 3 , then",
+      "options": {
+        "A": "3 / 2",
+        "B": "12 / 5",
+        "C": "16 / 5",
+        "D": "15 / 4",
+        "E": "20 / 3"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:609",
+      "question": "mark and ann together were allocated n boxes of cookies to sell for a club project . mark sold 6 boxes less than n and ann sold 2 boxes less than n . if mark and ann have each sold at least one box of cookies , but together they have sold less than n boxes , what is the value of n ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1949",
+      "question": "if the sum of 5 consecutive even positive integers is a , then the sum of the next 5 even consecutive integers in terms of a is :",
+      "options": {
+        "A": "a + 5",
+        "B": "a + 10",
+        "C": "a + 25",
+        "D": "a + 50",
+        "E": "2 a + 5"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2352",
+      "question": "in a group of cows and hens , the number of legs are 16 more than twice the number of heads . the number of cows is :",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "7",
+        "D": "8",
+        "E": "12"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2874",
+      "question": "3 / 4 of a number is 19 less than the original number . the number is ?",
+      "options": {
+        "A": "84",
+        "B": "64",
+        "C": "76",
+        "D": "72",
+        "E": "none"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1584",
+      "question": "at what rate percent per annum will a sum of money double in 6 years .",
+      "options": {
+        "A": "12.5 %",
+        "B": "13.5 %",
+        "C": "11.5 %",
+        "D": "14.5 %",
+        "E": "16.6 %"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:751",
+      "question": "what is the lowest positive integer that is divisible by each of the integers 1 through 8 inclusive ?",
+      "options": {
+        "A": "420",
+        "B": "840",
+        "C": "1260",
+        "D": "2520",
+        "E": "5020"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1043",
+      "question": "a man can swim in still water at 3 km / h , but takes twice as long to swim upstream than downstream . the speed of the stream is ?",
+      "options": {
+        "A": "1.7",
+        "B": "1.4",
+        "C": "1.1",
+        "D": "1.5",
+        "E": "1"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2947",
+      "question": "the function f ( n ) is defined as the product of all the consecutive positive integers between 3 and n ^ 2 , inclusive , whereas the function g ( n ) is defined as the product of the squares of all the consecutive positive integers between 1 and n , inclusive . the exponent on 2 in the prime factorization of f ( 3 ) / g ( 3 ) is",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1154",
+      "question": "the average marks obtained by 50 candidates in a certain examination is 40 . find the total marks .",
+      "options": {
+        "A": "1800",
+        "B": "2000",
+        "C": "1640",
+        "D": "2200",
+        "E": "2400"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:226",
+      "question": "how many prime numbers are between 29 / 3 and 87 / 6 ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3216",
+      "question": "a number of 55 marbles is to be divided and contain with boxes . if each box is to contain 3 , 4 , or 5 marbles , what is the largest possible number of boxes ?",
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "15",
+        "D": "16",
+        "E": "19"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2756",
+      "question": "jerome anticipated that the webweb . com stock price would fall and sold all his webweb . com stocks for $ 5 per stock . he paid $ 10,000 tax on the revenue . a week later , jerome became convinced that the webweb . com stock price would rise , and he used the money that he had gotten from selling the webweb . com stocks to purchase them again , this time at $ 6 per stock . if jerome ended up having 4000 webweb . com stocks fewer than the number he had before selling them , how many webweb . com stocks did he have originally ?",
+      "options": {
+        "A": "10,000",
+        "B": "11,600",
+        "C": "12,000",
+        "D": "14,000",
+        "E": "16,400"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1041",
+      "question": "sandy walked 20 meters towards south . then sandy turned to her left and walked 20 meters . she then turned to her left and walked 20 meters . she then turned to her right and walked 25 meters . what distance is she from the starting point and in which direction ?",
+      "options": {
+        "A": "35 m east",
+        "B": "35 m north",
+        "C": "30 m west",
+        "D": "45 m west",
+        "E": "45 m east"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3498",
+      "question": "if the sides of a cube are in the ratio 9 : 7 . what is the ratio of their diagonals ?",
+      "options": {
+        "A": "4 : 3",
+        "B": "16 : 9",
+        "C": "9 : 7",
+        "D": "3 : 4",
+        "E": "3 : 8"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2217",
+      "question": "a family pays $ 700 per year for an insurance plan that pays 70 percent of the first $ 1,000 in expenses and 100 percent of all medical expenses thereafter . in any given year , the total amount paid by the family will equal the amount paid by the plan when the family ' s medical expenses total how much ?",
+      "options": {
+        "A": "$ 1,100",
+        "B": "$ 1,300",
+        "C": "$ 1,400",
+        "D": "$ 1,800",
+        "E": "$ 2,200"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1096",
+      "question": "the area of a triangle is with base 12 m and height 5 m ?",
+      "options": {
+        "A": "88 m 2",
+        "B": "30 m 2",
+        "C": "66 m 2",
+        "D": "77 m 2",
+        "E": "31 m 2"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3131",
+      "question": "in δ pqs above , if pq = 4 and ps = 5 , then",
+      "options": {
+        "A": "9 / 4",
+        "B": "12 / 5",
+        "C": "16 / 5",
+        "D": "15 / 4",
+        "E": "10 / 3"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3341",
+      "question": "if the selling price of 60 articles is equal to the cost price of 30 articles , then the loss or gain percent is :",
+      "options": {
+        "A": "55 %",
+        "B": "35 %",
+        "C": "66 %",
+        "D": "45 %",
+        "E": "50 %"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:2648",
+      "question": "if 2 ^ x + 2 ^ y = 10 ^ 0 + 90 ^ 0 , where x and y are non negative integers , what is the greatest possible value of | x â € “ y | ?",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "4"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:1462",
+      "question": "the average of first five multiples of 6 is ?",
+      "options": {
+        "A": "6",
+        "B": "18",
+        "C": "9",
+        "D": "5",
+        "E": "7"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3282",
+      "question": "walking at 5 / 6 th of its usual speed a cab is 15 mnts late . find its usual time to cover the journey ?",
+      "options": {
+        "A": "25 m",
+        "B": "45 m",
+        "C": "32 m",
+        "D": "75 m",
+        "E": "62 m"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:3005",
+      "question": "the total age of a and b is 14 years more than the total age of b and c . c is how many years younger than a ?",
+      "options": {
+        "A": "14",
+        "B": "27",
+        "C": "21",
+        "D": "18",
+        "E": "11"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new120"
+    },
+    {
+      "id": "dev:130",
+      "question": "a library has an average of 510 visitors on sundays and 240 on other day . the average number of visitors in a month of 50 days starting with sunday is",
+      "options": {
+        "A": "280",
+        "B": "285",
+        "C": "171",
+        "D": "295",
+        "E": "275"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 9,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1028",
+      "question": "a train is 250 meter long is running at a speed of 36 km / hour . in what time will it pass a station of 200 meter length ?",
+      "options": {
+        "A": "28 seconds",
+        "B": "27 seconds",
+        "C": "45 seconds",
+        "D": "26 seconds",
+        "E": "18 seconds"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:148",
+      "question": "in the first 10 overs of a cricket game , the run rate was only 3.8 . what should be the run rate in the remaining 40 overs to reach the target of 282 runs ?",
+      "options": {
+        "A": "6.25",
+        "B": "6.5",
+        "C": "6.75",
+        "D": "6.1",
+        "E": "8"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2500",
+      "question": "a light flashes every 30 seconds , how many times will it flash in ? of an hour ?",
+      "options": {
+        "A": "550",
+        "B": "600",
+        "C": "650",
+        "D": "700",
+        "E": "120"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3035",
+      "question": "the list price of an article is rs . 70 . a customer pays rs . 59.22 for it . he was given two successive discounts , one of them being 10 % . the other discount is ?",
+      "options": {
+        "A": "8 %",
+        "B": "7 %",
+        "C": "10 %",
+        "D": "12 %",
+        "E": "6 %"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1764",
+      "question": "if x > 3000 , then the value of ( 1.2 x ) / ( 0.5 x - 406 ) is closest to ?",
+      "options": {
+        "A": "1 / 6",
+        "B": "1 / 3",
+        "C": "10 / 21",
+        "D": "1 / 2",
+        "E": "3 / 1"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:878",
+      "question": "what is the lowest positive integer that is divisible by 4 through 6 , inclusive ?",
+      "options": {
+        "A": "120",
+        "B": "48",
+        "C": "82",
+        "D": "76",
+        "E": "160"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2809",
+      "question": "every disk in a bag is either blue , yellow or green . the ratio of blue disks to yellow disks to green disks in this bag is 3 : 7 : 8 . if the total number of disks in the bag is 144 , how many more green disks than blue disks are in the bag ?",
+      "options": {
+        "A": "25",
+        "B": "28",
+        "C": "30",
+        "D": "35",
+        "E": "40"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3921",
+      "question": "at company x , senior sales representatives visit the home office once every 12 days , and junior sales representatives visit the home office once every 8 days . the number of visits that a junior sales representative makes in a 2 - year period is approximately what percent greater than the number of visits that a senior representative makes in the same period ?",
+      "options": {
+        "A": "10 %",
+        "B": "25 %",
+        "C": "33 %",
+        "D": "50 %",
+        "E": "67 %"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:531",
+      "question": "1 blue dice and 2 red dice are thrown . . . . what is the probability that the no . appeared on blue dice is always greater than both the no . appeared on the 2 red dice . .",
+      "options": {
+        "A": "55 / 216",
+        "B": "56 / 216",
+        "C": "57 / 216",
+        "D": "54 / 216",
+        "E": "53 / 216"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 17,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:674",
+      "question": "which greatest possible length can be used to measure exactly 15 meter 20 cm , 12 meter 20 cm and 14 meter 20 cm",
+      "options": {
+        "A": "20 cm",
+        "B": "25 cm",
+        "C": "24 cm",
+        "D": "55 cm",
+        "E": "30 cm"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:335",
+      "question": "a train 510 m long is running at a speed of 45 km / hr . in what time will it pass a bridge 140 m long ?",
+      "options": {
+        "A": "40",
+        "B": "52",
+        "C": "26",
+        "D": "21",
+        "E": "14"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:731",
+      "question": "if the diameter of circle r is 40 % of the diameter of circle s , the area of circle r is what percent of the area of circle s ?",
+      "options": {
+        "A": "16 %",
+        "B": "18 %",
+        "C": "20 %",
+        "D": "22 %",
+        "E": "24 %"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:968",
+      "question": "two pipes a and b can fill a tank in 10 hours and 20 hours respectively . if both the pipes are opened simultaneously , how much time will be taken to fill the tank ?",
+      "options": {
+        "A": "10 / 3",
+        "B": "20 / 3",
+        "C": "15 / 7",
+        "D": "11 / 17",
+        "E": "1 / 4"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4051",
+      "question": "if the numerator of a fraction is increased by 20 % and its denominator is diminished by 25 % value of the fraction is 2 / 15 . find the original fraction ?",
+      "options": {
+        "A": "1 / 12",
+        "B": "1 / 16",
+        "C": "1 / 19",
+        "D": "1 / 14",
+        "E": "1 / 13"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:518",
+      "question": "a , b and c invests rs . 2000 , rs . 3000 and rs . 4000 in a business . after two year a removed his money ; b and c continued the business for one more year . if the net profit after 3 years be rs . 4800 , then a ' s share in the profit is ?",
+      "options": {
+        "A": "600",
+        "B": "400",
+        "C": "678",
+        "D": "867",
+        "E": "768"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:295",
+      "question": "how many seconds will a train 100 meters long take to cross a bridge 140 meters long if the speed of the train is 36 kmph ?",
+      "options": {
+        "A": "26",
+        "B": "24",
+        "C": "25",
+        "D": "82",
+        "E": "27"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3052",
+      "question": "a feed store sells two varieties of birdseed : brand a , which is 40 % millet and 60 % sunflower , and brand b , which is 65 % millet and 35 % safflower . if a customer purchases a mix of the two types of birdseed that is 50 % millet , what percent of the mix is brand b ?",
+      "options": {
+        "A": "40 %",
+        "B": "45 %",
+        "C": "50 %",
+        "D": "60 %",
+        "E": "55 %"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1972",
+      "question": "ifaequals the sum of the even integers from 2 to 20 , inclusive , andbequals the sum of the odd integers from 1 to 19 , inclusive , what is the value of a * b ?",
+      "options": {
+        "A": "10000",
+        "B": "11000",
+        "C": "19000",
+        "D": "20000",
+        "E": "21000"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2923",
+      "question": "if it is assumed that 60 percent of those who receive a questionnaire by mail will respond and 240 responses are needed , what is the minimum number of questionnaires that should be mailed ?",
+      "options": {
+        "A": "400",
+        "B": "500",
+        "C": "600",
+        "D": "700",
+        "E": "800"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3615",
+      "question": "two bullet train s 140 m and 210 m long run at the speed of 60 km / hr and 40 km / hr respectively in opposite directions on parallel tracks . the time ( in seconds ) which they take to cross each other , is :",
+      "options": {
+        "A": "15.8 sec .",
+        "B": "12.6 sec .",
+        "C": "11.8 sec .",
+        "D": "10.8 sec .",
+        "E": "08.8 sec ."
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4232",
+      "question": "a contractor undertook to do a piece of work in 18 days . he employed certain number of laboures but 9 of them were absent from the very first day and the rest could finish the work in only 6 days . find the number of men originally employed ?",
+      "options": {
+        "A": "3.5",
+        "B": "4",
+        "C": "4.5",
+        "D": "4.2",
+        "E": "4.3"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3754",
+      "question": "allay ' s internet provider offers unlimited traffic which costs $ 0.5 per day charged off at 12 a . m . the service is discontinued when client ' s debt exceeds $ 5 . if today in the morning allay makes a payment of $ 7 , for how many days , including today , will she be connected to the internet without any additional payments , given her initial balance was $ 0 ?",
+      "options": {
+        "A": "15",
+        "B": "24",
+        "C": "25",
+        "D": "26",
+        "E": "13"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4197",
+      "question": "what sum of money will produce rs . 80 as simple interest in 4 years at 3 1 / 2 percent ?",
+      "options": {
+        "A": "263",
+        "B": "571.4",
+        "C": "367",
+        "D": "368",
+        "E": "339"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2649",
+      "question": "a certain bus driver is paid a regular rate of $ 16 per hour for any number of hours that does not exceed 40 hours per week . for any overtime hours worked in excess of 40 hours per week , the bus driver is paid a rate that is 75 % higher than his regular rate . if last week the bus driver earned $ 1032 in total compensation , how many total hours did he work that week ?",
+      "options": {
+        "A": "36",
+        "B": "40",
+        "C": "44",
+        "D": "48",
+        "E": "54"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3547",
+      "question": "what is the probability of randomly selecting one of the shortest diagonals from all the diagonals of a regular octagon ?",
+      "options": {
+        "A": "1 / 4",
+        "B": "1 / 3",
+        "C": "1 / 2",
+        "D": "2 / 5",
+        "E": "7 / 8"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "probability",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3469",
+      "question": "the difference between simple interest and compound interest on rs . 1400 for one year at 20 % per annum reckoned half - yearly is :",
+      "options": {
+        "A": "$ 185.63",
+        "B": "$ 852.36",
+        "C": "$ 875.5",
+        "D": "$ 989.9",
+        "E": "$ 875.8"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 9,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2254",
+      "question": "there are two positive numbers in the ratio 2 : 7 . if the larger number exceeds the smaller by 30 , then find the larger number ?",
+      "options": {
+        "A": "42",
+        "B": "38",
+        "C": "44",
+        "D": "36",
+        "E": "46"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:951",
+      "question": "a man is standing on a railway bridge which is 180 m long . he finds that a train crosses the bridge in 20 seconds but himself in 8 seconds . find the length of the train and its speed",
+      "options": {
+        "A": "50 km",
+        "B": "52 km",
+        "C": "54 km",
+        "D": "56 km",
+        "E": "58 km"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1418",
+      "question": "a drink vendor has 20 liters of maaza , 144 liters of pepsi and 368 liters of sprite . he wants to pack them in cans , so that each can contains the same number of liters of a drink , and does n ' t want to mix any two drinks in a can . what is the least number of cans required ?",
+      "options": {
+        "A": "135",
+        "B": "137",
+        "C": "142",
+        "D": "130",
+        "E": "133"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4464",
+      "question": "in may , the groundskeeper at spring lake golf club built a circular green with an area of 65 π square feet . in august , the groundskeeper doubled the distance from the center of the green to the edge of the green . what is the total area of the renovated green ?",
+      "options": {
+        "A": "105 π",
+        "B": "130 π",
+        "C": "200 π",
+        "D": "260 π",
+        "E": "320 π"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4300",
+      "question": "a train 150 m long is running with a speed of 68 kmph . in what time will it pass a man who is running at 8 kmph in the same direction in which the train is going ?",
+      "options": {
+        "A": "5 seconds",
+        "B": "6 seconds",
+        "C": "9 seconds",
+        "D": "8 seconds",
+        "E": "7 seconds"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1729",
+      "question": "if a truck is traveling at a constant rate of 108 kilometers per hour , how many seconds will it take the truck to travel a distance of 600 meters ? ( 1 kilometer = 1000 meters )",
+      "options": {
+        "A": "20",
+        "B": "24",
+        "C": "30",
+        "D": "36",
+        "E": "48"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1040",
+      "question": "the compound interest earned by sunil on a certain amount at the end of two years at the rate of 10 % p . a . was rs . 420 . find the total amount that sunil got back at the end of two years in the form of principal plus interest earned .",
+      "options": {
+        "A": "rs . 2530",
+        "B": "rs . 2430",
+        "C": "rs . 2420",
+        "D": "rs . 2410",
+        "E": "rs . 2440"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1598",
+      "question": "the price of a book is increased from $ 300 to $ 330 . what is the % of increase in its price ?",
+      "options": {
+        "A": "10 %",
+        "B": "20 %",
+        "C": "30 %",
+        "D": "35 %",
+        "E": "45 %"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4353",
+      "question": "what percent is 6 gm of 1 kg ?",
+      "options": {
+        "A": "1.5 %",
+        "B": "0.5 %",
+        "C": "0.6 %",
+        "D": "3.5 %",
+        "E": "4 %"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4259",
+      "question": "the length of the bridge , which a train 500 metres long and travelling at 42 km / hr can cross in 60 seconds , is ?",
+      "options": {
+        "A": "100 m",
+        "B": "200 m",
+        "C": "300 m",
+        "D": "250 m",
+        "E": "350 m"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3077",
+      "question": "find the sum of first 89 odd numbers",
+      "options": {
+        "A": "7921",
+        "B": "4800",
+        "C": "7900",
+        "D": "4980",
+        "E": "4960"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1069",
+      "question": "a pupil ' s marks were wrongly entered as 85 instead of 45 . due to that the average marks for the class got increased by half . the number of pupils in the class is :",
+      "options": {
+        "A": "30",
+        "B": "80",
+        "C": "20",
+        "D": "25",
+        "E": "26"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3763",
+      "question": "if 18 persons can build a wall 140 m long in 42 days , the number of days that 30 persons will take to complete a similar wall 100 m long , is .",
+      "options": {
+        "A": "18",
+        "B": "21",
+        "C": "24",
+        "D": "28",
+        "E": "30"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2260",
+      "question": "what is the smallest positive integer x such that 720 - x is the cube of a positive integer",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "47",
+        "D": "9",
+        "E": "12"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3940",
+      "question": "the sum of the first n positive perfect squares , where n is a positive integer , is given by the formula n ^ 3 / 3 + c * n ^ 2 + n / 6 , where c is a constant . what is the sum of the first 20 positive perfect squares ?",
+      "options": {
+        "A": "1,010",
+        "B": "1,164",
+        "C": "1,240",
+        "D": "2,316",
+        "E": "2,870"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:819",
+      "question": "what percent of 14 is 14 percent of 1 ?",
+      "options": {
+        "A": "0.001",
+        "B": "0.01",
+        "C": "0.1",
+        "D": "101",
+        "E": "1"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:352",
+      "question": "a man buys rs . 44 shares paying 9 % dividend . the man wants to have an interest of 12 % on his money . the market value of each share is :",
+      "options": {
+        "A": "s . 12",
+        "B": "s . 15",
+        "C": "s . 18",
+        "D": "s . 21",
+        "E": "s . 33"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1466",
+      "question": "two numbers are less than third number by 60 % and 74 % respectively . how much percent is the second number less than by the first ?",
+      "options": {
+        "A": "18 %",
+        "B": "29 %",
+        "C": "35 %",
+        "D": "41 %",
+        "E": "none of these"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:488",
+      "question": "a bag contains 10 red jellybeans and 10 blue jellybeans . if 3 jellybeans are removed one at a time , at random and are not replaced , what is the probability e that all 3 jellybeans removed from the bag are blue ?",
+      "options": {
+        "A": "9 / 100",
+        "B": "2 / 19",
+        "C": "1 / 8",
+        "D": "3 / 20",
+        "E": "3 / 10"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "probability",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1335",
+      "question": "if a certain coin is flipped , the probability that the coin will land heads is 1 / 2 . if the coin is flipped 6 times , what is the probability that it will land heads up on the first 4 flips but not on the last 2 flips ?",
+      "options": {
+        "A": "1 / 8",
+        "B": "1 / 16",
+        "C": "1 / 32",
+        "D": "1 / 64",
+        "E": "1 / 128"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "probability",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3713",
+      "question": "the moon revolves around the earth at a speed of approximately 0.2 kilometers per second . this approximate speed is how many kilometers per hour ?",
+      "options": {
+        "A": "60",
+        "B": "720",
+        "C": "62.5",
+        "D": "3,600",
+        "E": "3,672"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1632",
+      "question": "a bowl of fruit contains 14 apples and 21 oranges . how many oranges must be removed so that 70 % of the pieces of fruit in the bowl will be apples ?",
+      "options": {
+        "A": "3",
+        "B": "15",
+        "C": "14",
+        "D": "17",
+        "E": "20"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:274",
+      "question": "if p is the product of the integers from 1 to 30 , inclusive , what is the greatest integer k for which 3 ^ k is a factor of p ?",
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "14",
+        "D": "16",
+        "E": "18"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2383",
+      "question": "sushil got thrice as many marks in english as in science . his total marks in english , science and maths are 152 . if the ratio of his marks in english and maths is 1 : 5 , find his marks in science ?",
+      "options": {
+        "A": "8",
+        "B": "77",
+        "C": "66",
+        "D": "55",
+        "E": "31"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2526",
+      "question": "a train covers a distance of 100 km in 1 hour . if its speed is decreased by 12 km / hr , the time taken by the car to cover the same distance will be ?",
+      "options": {
+        "A": "1 hr",
+        "B": "1 hr 8 min",
+        "C": "50 min",
+        "D": "1 hr 30 min",
+        "E": "1 hr 45 min"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4045",
+      "question": "what is 66.67 % of 804 ?",
+      "options": {
+        "A": "587.69",
+        "B": "536",
+        "C": "627",
+        "D": "300.87",
+        "E": "567.67"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 13,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2804",
+      "question": "in a university the average age in an arts class is 21 and average age in technical class is 18 . what is the age average of university if there are 8 arts classes and 5 technical classes ?",
+      "options": {
+        "A": "18.75",
+        "B": "19.85",
+        "C": "20.32",
+        "D": "20.9",
+        "E": "21.0"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4314",
+      "question": "if x + y = 3 and y / x = 2 then y = ?",
+      "options": {
+        "A": "0",
+        "B": "1 / 2",
+        "C": "1",
+        "D": "3 / 2",
+        "E": "2"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3083",
+      "question": "the length and breadth of a rectangle is increased by 3 % and 6 % respectively . what is the increase in the area ?",
+      "options": {
+        "A": "9.18",
+        "B": "9.25",
+        "C": "9.5",
+        "D": "8.98",
+        "E": "8.88"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1763",
+      "question": "a number x is mistakenly divided by 10 instead of being multiplied by 10 . what is the percentage error in the result ?",
+      "options": {
+        "A": "- 99 %",
+        "B": "- 100 %",
+        "C": "+ 99 %",
+        "D": "+ 100 %",
+        "E": "none"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3983",
+      "question": "a student got twice as many sums wrong as he got right . if he attempted 36 sums in all , how many did he solve correctly ?",
+      "options": {
+        "A": "12",
+        "B": "16",
+        "C": "18",
+        "D": "24",
+        "E": "26"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:217",
+      "question": "martin bought 10 concert tickets , some at the full price of $ 2.00 per ticket , and some at a discounted price of $ 1.60 per ticket . if he spent a total of $ 18.40 , how many discounted tickets did he buy ?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6",
+        "E": "7"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1474",
+      "question": "a high school has 400 students 1 / 2 attend the airthmetic club , 5 / 8 attend the physics club and 3 / 4 attend the chemistry club . 3 / 8 attend all 3 clubs . if every student attends at least one club how many students attend exactly 2 clubs .",
+      "options": {
+        "A": "80",
+        "B": "70",
+        "C": "60",
+        "D": "50",
+        "E": "30"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 13,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2432",
+      "question": "divide rs . 5500 among a , b and c so that a receives 1 / 3 as much as b and c together and b receives 1 / 5 as a and c together . a ' s share is ?",
+      "options": {
+        "A": "1227",
+        "B": "1268",
+        "C": "1375",
+        "D": "1200",
+        "E": "1210"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2894",
+      "question": "what is the rate percent when the simple interest on rs . 800 amount to rs . 128 in 4 years ?",
+      "options": {
+        "A": "5 %",
+        "B": "3 %",
+        "C": "4 %",
+        "D": "9 %",
+        "E": "1 %"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2231",
+      "question": "the profit obtained by selling an article for rs . 54 is the same as the loss obtained by selling it for rs . 40 . what is the cost price of the article ?",
+      "options": {
+        "A": "rs . 40",
+        "B": "rs . 50",
+        "C": "rs . 49",
+        "D": "rs . 59",
+        "E": "rs . 47"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3766",
+      "question": "1,000 ^ 2 + 1,001 ^ 2 + 1,002 ^ 2 + 1,003 ^ 2 + 1,004 ^ 2 =",
+      "options": {
+        "A": "6 , 030,053",
+        "B": "6 , 030,054",
+        "C": "6 , 030,055",
+        "D": "6 , 020,030",
+        "E": "6 , 030,057"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2969",
+      "question": "let s is a set of all natural numbers less than 120 such that hcf of any element in s and 120 is 1 . find the sum of all elements in s ?",
+      "options": {
+        "A": "1584",
+        "B": "7640",
+        "C": "5640",
+        "D": "7240",
+        "E": "6780"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3578",
+      "question": "when positive integer x is divided by 11 , the quotient is y and the remainder is 4 . when 2 x is divided by 8 , the quotient is 3 y and the remainder is 1 . what is the value of 13 y – x ?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5",
+        "E": "6"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1608",
+      "question": "s is a set of 50 consecutive multiples of 2 . if the smallest number in s is 56 , then the greatest number in s is",
+      "options": {
+        "A": "198",
+        "B": "154",
+        "C": "199",
+        "D": "102",
+        "E": "105"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3354",
+      "question": "there 3 kinds of books in the library physics , chemistry and biology . ratio of physics to chemistry is 3 to 2 ; ratio of chemistry to biology is 4 to 3 , and the total of the books is more than 3000 . which one of following can be the total w of the book ?",
+      "options": {
+        "A": "3003",
+        "B": "3027",
+        "C": "3024",
+        "D": "3021",
+        "E": "3018"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4078",
+      "question": "in a box of 9 pens , a total of 3 are defective . if a customer buys 2 pens selected at random from the box , what is the probability that neither pen will be defective ?",
+      "options": {
+        "A": "3 / 10",
+        "B": "4 / 11",
+        "C": "5 / 12",
+        "D": "6 / 13",
+        "E": "7 / 15"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2893",
+      "question": "a train running at the speed of 27 km / hr crosses a post in 20 seconds . what is the length of the train ?",
+      "options": {
+        "A": "200",
+        "B": "150",
+        "C": "300",
+        "D": "175",
+        "E": "250"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3846",
+      "question": "alex takes a loan of $ 6,000 to buy a used truck at the rate of 8 % simple interest . calculate the annual interest to be paid for the loan amount .",
+      "options": {
+        "A": "680",
+        "B": "700",
+        "C": "720",
+        "D": "480",
+        "E": "420"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:850",
+      "question": "the length of the bridge , which a train 130 metres long and travelling at 54 km / hr can cross in 30 seconds , is :",
+      "options": {
+        "A": "200 m",
+        "B": "225 m",
+        "C": "320 m",
+        "D": "250 m",
+        "E": "240 m"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1276",
+      "question": "of all the homes on gotham street , 1 / 3 are termite - ridden , and 4 / 7 of these are collapsing . what fraction of the homes are termite - ridden , but not collapsing ?",
+      "options": {
+        "A": "1 / 3",
+        "B": "1 / 4",
+        "C": "1 / 5",
+        "D": "1 / 6",
+        "E": "1 / 7"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:701",
+      "question": "the average of first 10 natural numbers is ?",
+      "options": {
+        "A": "5.6",
+        "B": "5.5",
+        "C": "5.1",
+        "D": "5.8",
+        "E": "5.2"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1833",
+      "question": "for what value of x between − 7 and 7 , inclusive , is the value of x ^ 2 − 10 x + 16 the greatest ?",
+      "options": {
+        "A": "− 7",
+        "B": "− 2",
+        "C": "0",
+        "D": "2",
+        "E": "7"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:602",
+      "question": "a rectangle having length 105 cm and width 40 cm . if the length of the rectangle is increased by twenty five percent then how much percent the breadth should be decreased so as to maintain the same area .",
+      "options": {
+        "A": "25 %",
+        "B": "19.23 %",
+        "C": "40 %",
+        "D": "75 %",
+        "E": "none of these"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 9,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4358",
+      "question": "what least no . must be subtracted from 5026 so that remaining no . is divisible by 5 ?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6",
+        "E": "1"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2565",
+      "question": "evaluate combination 98 c 96 = 98 ! / ( 96 ) ! ( 2 ) !",
+      "options": {
+        "A": "1617",
+        "B": "4753",
+        "C": "1417",
+        "D": "4353",
+        "E": "none of these"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4112",
+      "question": "the owner of a furniture shop charges his customer 20 % more than the cost price . if a customer paid rs . 8600 for a computer table , then what was the cost price of the computer table ?",
+      "options": {
+        "A": "rs . 6289",
+        "B": "rs . 6298",
+        "C": "rs . 6290",
+        "D": "rs . 7166",
+        "E": "rs . 7708"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:641",
+      "question": "a survey of n people in the town of eros found that 50 % of them preferred brand a . another survey of 125 people in the town of angie found that 60 % preferred brand a . in total , 55 % of all the people surveyed together preferred brand a . what is the total number of people surveyed ?",
+      "options": {
+        "A": "50",
+        "B": "100",
+        "C": "150",
+        "D": "200",
+        "E": "250"
+      },
+      "answer": "E",
+      "bucket": "4+",
+      "operation_count": 8,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3873",
+      "question": "q and r are two - digit positive integers that have the same digits but in reverse order . if the positive difference between q and r is less than 30 , what is the greatest possible value of q minus r ?",
+      "options": {
+        "A": "23",
+        "B": "24",
+        "C": "25",
+        "D": "26",
+        "E": "27"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3977",
+      "question": "how much water should be added to 13 liters of a 20 % - solution of alcohol to reduce the concentration of alcohol in the solution by 75 % ?",
+      "options": {
+        "A": "25 liters",
+        "B": "27 liters",
+        "C": "30 liters",
+        "D": "32 liters",
+        "E": "35 liters"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 6,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:440",
+      "question": "edward earns $ 7.00 per hour for the first 40 hours he works per week , and twice this rate for overtime . if michael earned $ 210 last week , how many hours did he work ?",
+      "options": {
+        "A": "43",
+        "B": "44",
+        "C": "45",
+        "D": "46",
+        "E": "47"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1539",
+      "question": "if the simple interest on a sum of money for 2 years at 5 % per annum is rs . 52 , what is the compound interest on the same sum at the rate and for the same time ?",
+      "options": {
+        "A": "s . 53.30",
+        "B": "s . 53.22",
+        "C": "s . 51.219",
+        "D": "s . 53.18",
+        "E": "s . 51.10"
+      },
+      "answer": "A",
+      "bucket": "4+",
+      "operation_count": 10,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:322",
+      "question": "the sum of two number is 25 and their difference is 13 . find their product .",
+      "options": {
+        "A": "114",
+        "B": "104",
+        "C": "315",
+        "D": "350",
+        "E": "400"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2796",
+      "question": "in an examination , 35 % of total students failed in hindi , 45 % failed in english and 20 % in both . the percentage of these who passed in both the subjects is :",
+      "options": {
+        "A": "10 %",
+        "B": "20 %",
+        "C": "30 %",
+        "D": "40 %",
+        "E": "50 %"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3526",
+      "question": "for every even positive integer m , f ( m ) represents the product of all even integers from 2 to m , inclusive . for example , f ( 12 ) = 2 x 4 x 6 x 8 x 10 x 12 . what is the greatest prime factor of f ( 24 ) ?",
+      "options": {
+        "A": "23",
+        "B": "19",
+        "C": "17",
+        "D": "13",
+        "E": "11"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1572",
+      "question": "5 men are equal to as many women as are equal to 8 boys . all of them earn rs . 120 only . men â € ™ s wages are ?",
+      "options": {
+        "A": "6 rs",
+        "B": "2 rs",
+        "C": "4 rs",
+        "D": "9 rs",
+        "E": "8 rs"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:700",
+      "question": "a train is 400 meter long is running at a speed of 60 km / hour . in what time will it pass a signal post ?",
+      "options": {
+        "A": "28 seconds",
+        "B": "30 seconds",
+        "C": "40 seconds",
+        "D": "24 seconds",
+        "E": "18 seconds"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3148",
+      "question": "the number of sailors on a ship is 85 % more than the number of officers . the ratio of sailors to officers would be",
+      "options": {
+        "A": "37 : 20",
+        "B": "47 : 20",
+        "C": "47 : 25",
+        "D": "22 : 25",
+        "E": "97 : 50"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1667",
+      "question": "100 people are attending a newspaper conference . 45 of them are writers and more than 36 are editors . of the people at the conference , x are both writers and editors and 2 x are neither . what is the largest possible number of people who are both writers and editors ?",
+      "options": {
+        "A": "26",
+        "B": "24",
+        "C": "18",
+        "D": "20",
+        "E": "22"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1554",
+      "question": "amar takes as much time in running 22 meters as a car takes in covering 58 meters . what will be the distance covered by amar during the time the car covers 2.6 km ?",
+      "options": {
+        "A": "700 m",
+        "B": "978 m",
+        "C": "970 m",
+        "D": "986 m",
+        "E": "640 m"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4268",
+      "question": "in a group of 150 readers who read science fiction or literacy works or both , 120 read science fiction and 90 read literacy works . how many read both science fiction and literacy works ?",
+      "options": {
+        "A": "70",
+        "B": "60",
+        "C": "90",
+        "D": "100",
+        "E": "110"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1111",
+      "question": "workers decided to raise rs . 3 lacs by equal contribution from each . had they contributed rs . 50 eachextra , the contribution would have been rs . 3.75 lacs . how many workers were they ?",
+      "options": {
+        "A": "220",
+        "B": "230",
+        "C": "500",
+        "D": "1500",
+        "E": "590"
+      },
+      "answer": "D",
+      "bucket": "4+",
+      "operation_count": 4,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2840",
+      "question": "if 5 x = 6 y and xy ≠ 0 , what is the ratio of 1 / 4 * x to 1 / 6 * y ?",
+      "options": {
+        "A": "25 / 6",
+        "B": "36 / 25",
+        "C": "9 / 5",
+        "D": "5 / 6",
+        "E": "25 / 36"
+      },
+      "answer": "C",
+      "bucket": "4+",
+      "operation_count": 5,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:614",
+      "question": "a car ferry can hold up to 70 tons of cargo . what is the greatest number of vehicles that the ferry can carry if half the vehicles are cars with an average ( arithmetic mean ) weight of 0.75 tons and half of the vehicles are trucks with an average ( arithmetic mean ) weight of 4 tons ?",
+      "options": {
+        "A": "14",
+        "B": "20",
+        "C": "28",
+        "D": "32",
+        "E": "36"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3595",
+      "question": "the price of a jacket is reduced by 25 % . during a special sale the price of the jacket is reduced another 25 % . by approximately what percent must the price of the jacket now be increased in order to restore it to its original amount ?",
+      "options": {
+        "A": "32.5",
+        "B": "77.78",
+        "C": "48",
+        "D": "65",
+        "E": "67.5"
+      },
+      "answer": "B",
+      "bucket": "4+",
+      "operation_count": 7,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:668",
+      "question": "he ratio between the sale price and the cost price of an article is 5 : 6 . what is the ratio between the profit and the cost price of that article ?",
+      "options": {
+        "A": "2 : 6",
+        "B": "1 : 8",
+        "C": "1 : 6",
+        "D": "2 : 1",
+        "E": "2 : 5"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2630",
+      "question": "if it takes a tub 3 minutes to drain 6 / 7 of its content , how much more time will it take for the tub to be empty ?",
+      "options": {
+        "A": "30 seconds",
+        "B": "1 minute , 12 seconds",
+        "C": "1 minute , 50 seconds",
+        "D": "2 minutes , 14 seconds",
+        "E": "4 minutes , 12 seconds"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1610",
+      "question": "5.511 / 10.02 =",
+      "options": {
+        "A": "0.35",
+        "B": "0.55",
+        "C": "0.3509",
+        "D": "0.351",
+        "E": "0.3527"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1333",
+      "question": "convert the 15 / 36 m / s into kilometers per hour ?",
+      "options": {
+        "A": "1.7",
+        "B": "1.5",
+        "C": "1.3",
+        "D": "1.1",
+        "E": "1.2"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3273",
+      "question": "what is the remainder when 1201 × 1202 × 1205 × 1207 is divided by 6 ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 2,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4049",
+      "question": "there are 50 students in a class . if 6 % are absent on a particular day , find the number of students present in the class .",
+      "options": {
+        "A": "47",
+        "B": "36",
+        "C": "28",
+        "D": "12",
+        "E": "11"
+      },
+      "answer": "A",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3973",
+      "question": "jack and christina are standing 240 feet apart on a level surface . their dog , lindy , is standing next to christina . at the same time , they all begin moving toward each other . jack walks in a straight line toward christina at a constant speed of 5 feet per second and christina walks in a straight line toward jack at a constant speed of 3 feet per second . lindy runs at a constant speed of 9 feet per second from christina to jack , back to christina , back to jack , and so forth . what is the total distance , in feet , that lindy has traveled when the three meet at one place ?",
+      "options": {
+        "A": "180",
+        "B": "210",
+        "C": "240",
+        "D": "270",
+        "E": "300"
+      },
+      "answer": "D",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4196",
+      "question": "the sides of a square region , measured to the nearest centimeter , are 4 centimeters long . the least possible value of the actual area of the square region is",
+      "options": {
+        "A": "15.25 sq cm",
+        "B": "18.25 sq cm",
+        "C": "12.25 sq cm",
+        "D": "21.25 sq cm",
+        "E": "25.25 sq cm"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:69",
+      "question": "in 2 triangle , the ratio of the areas is 4 : 3 and that of their heights is 3 : 4 . find the ratio of their bases ?",
+      "options": {
+        "A": "10 : 8",
+        "B": "11 : 8",
+        "C": "16 : 9",
+        "D": "17 : 19",
+        "E": "17 : 10"
+      },
+      "answer": "C",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3587",
+      "question": "if the sum of two numbers is 45 and the h . c . f and l . c . m of these numbers are 4 and 5 respectively , then the product of the reciprocals is equal to :",
+      "options": {
+        "A": "20 / 20",
+        "B": "1 / 1",
+        "C": "2 / 30",
+        "D": "11 / 20",
+        "E": "1 / 20"
+      },
+      "answer": "E",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:571",
+      "question": "a student has to obtain 35 % of the total marks to pass . he got 100 marks and failed by 40 marks . the maximum marks are ?",
+      "options": {
+        "A": "280",
+        "B": "400",
+        "C": "420",
+        "D": "480",
+        "E": "520"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3702",
+      "question": "100 people are attending a newspaper conference . 35 of them are writers and more than 38 are editors . of the people at the conference , x are both writers and editors and 2 x are neither . what is the largest possible number of people who are both writers and editors ?",
+      "options": {
+        "A": "21",
+        "B": "26",
+        "C": "28",
+        "D": "30",
+        "E": "32"
+      },
+      "answer": "B",
+      "bucket": "2–3",
+      "operation_count": 3,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:115",
+      "question": "jerome anticipated that the webweb . com stock price would fall and sold all his webweb . com stocks for $ 5 per stock . he paid $ 10,000 tax on the revenue . a week later , jerome became convinced that the webweb . com stock price would rise , and he used the money that he had gotten from selling the webweb . com stocks to purchase them again , this time at $ 6 per stock . if jerome ended up having 7000 webweb . com stocks fewer than the number he had before selling them , how many webweb . com stocks did he have originally ?",
+      "options": {
+        "A": "10,000",
+        "B": "11,600",
+        "C": "17,000",
+        "D": "14,000",
+        "E": "16,400"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:989",
+      "question": "the area of a triangle is with base 2 m and height 3 m ?",
+      "options": {
+        "A": "11",
+        "B": "10",
+        "C": "787",
+        "D": "3",
+        "E": "12"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3959",
+      "question": "two numbers have a h . c . f of 20 and a product of two numbers is 2560 . find the l . c . m of the two numbers ?",
+      "options": {
+        "A": "140",
+        "B": "150",
+        "C": "160",
+        "D": "128",
+        "E": "180"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3572",
+      "question": "if x and y are positive integers and 3 + x + y + xy = 17 , what is the value of x + y ?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "6",
+        "D": "8",
+        "E": "9"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2422",
+      "question": "the average of first six prime numbers greater than 20 is ?",
+      "options": {
+        "A": "10",
+        "B": "20",
+        "C": "30",
+        "D": "40",
+        "E": "34"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:566",
+      "question": "the largest one digit number which is a perfect cube , is :",
+      "options": {
+        "A": "7",
+        "B": "8",
+        "C": "9",
+        "D": "1",
+        "E": "0"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:681",
+      "question": "what is the range of all the roots of | x ^ 2 - 4 | = x ?",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "2",
+        "D": "1",
+        "E": "0"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:763",
+      "question": "in a certain game , a large bag is filled with blue , green , purple and red chips worth 1 , 5 , x and 11 points each , respectively . the purple chips are worth more than the green chips , but less than the red chips . a certain number of chips are then selected from the bag . if the product of the point values of the selected chips is 88,000 , how many purple chips were selected ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:194",
+      "question": "each week a restaurant serving mexican food uses the same volume of chili paste , which comes in either 25 - ounce cans or 15 - ounce cans of chili paste . if the restaurant must order 40 more of the smaller cans than the larger cans to fulfill its weekly needs , then how many larger cans are required to fulfill its weekly needs ?",
+      "options": {
+        "A": "40",
+        "B": "30",
+        "C": "60",
+        "D": "45",
+        "E": "55"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:976",
+      "question": "if 625 ^ ( - x ) + 25 ^ ( - 2 x ) + 5 ^ ( - 4 x ) = 14 , what is the value of x ?",
+      "options": {
+        "A": "- 4",
+        "B": "- 1 / 4",
+        "C": "0",
+        "D": "1 / 4",
+        "E": "4"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3782",
+      "question": "find remainder if ( 67 ^ 67 + 67 ) is divided by 68",
+      "options": {
+        "A": "60",
+        "B": "62",
+        "C": "66",
+        "D": "72",
+        "E": "78"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3440",
+      "question": "what is the total surface area in square meters of a rectangular solid whose length is 9 meters , width is 8 meters , and depth is 5 meters ?",
+      "options": {
+        "A": "152 m 2",
+        "B": "162 m 2",
+        "C": "180 m 2",
+        "D": "300 m 2",
+        "E": "314 m 2"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3765",
+      "question": "if the l . c . m of two numbers is 560 and their product is 42000 , find the h . c . f of the numbers .",
+      "options": {
+        "A": "50",
+        "B": "30",
+        "C": "75",
+        "D": "25",
+        "E": "none of these"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2882",
+      "question": "a car is 15 minutes late by running at a speed of 4 / 5 th of its actual speed . the actual time taken by the car to cover that distance is :",
+      "options": {
+        "A": "30 minutes",
+        "B": "1 hour",
+        "C": "2 hours",
+        "D": "3 hours",
+        "E": "none of these"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4022",
+      "question": "in a family gathering , there is a basket in which there are oranges , bananas and apples . half of the people in the family eat oranges , half of the other half eat bananas and the rest eat apples . if the number of people who eat oranges are 10 less than the total number of people , find the number of people in the gathering .",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "15",
+        "D": "20",
+        "E": "25"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3098",
+      "question": "when a certain number x is divided by 61 , the remainder is 24 . what is the remainder when x is divided by 5 ?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5",
+        "E": "6"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1215",
+      "question": "what is the total surface area in square meters of a rectangular solid whose length is 8 meters , width is 7 meters , and depth is 4 meters ?",
+      "options": {
+        "A": "132 m 2",
+        "B": "145 m 2",
+        "C": "165 m 2",
+        "D": "152 m 2",
+        "E": "120 m 2"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "geometry",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1580",
+      "question": "a man have 8 t - shirt and some pant . he can dress in 72 ways . then tell me the no . of pant that man have .",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "10",
+        "D": "11",
+        "E": "12"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2490",
+      "question": "if n is a positive integer and the product of all the integers from 1 to n , inclusive , is a multiple of 8 , what is the least possible value of n ?",
+      "options": {
+        "A": "7",
+        "B": "4",
+        "C": "5",
+        "D": "3",
+        "E": "6"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4025",
+      "question": "laxmi and prasanna set on a journey . laxmi moves northwards at a speed of 20 kmph and prasanna moves southward at a speed of 30 kmph . how far will be prasanna from laxmi after 60 minutes ?",
+      "options": {
+        "A": "11",
+        "B": "50",
+        "C": "28",
+        "D": "27",
+        "E": "18"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:121",
+      "question": "if the product of two numbers is 45276 and their h . c . f . is 22 , find their l . c . m .",
+      "options": {
+        "A": "2574",
+        "B": "2500",
+        "C": "2100",
+        "D": "2058",
+        "E": "none of these"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:908",
+      "question": "the h . c . f . of two numbers is 20 and the other two factors of their l . c . m . are 11 and 15 . the larger of the two numbers is :",
+      "options": {
+        "A": "276",
+        "B": "300",
+        "C": "299",
+        "D": "322",
+        "E": "345"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3852",
+      "question": "a box contains 10 tablets of medicine a and 10 tablets of medicine b . what is the least number of tablets that should be taken from the box to ensure that at least two tablets of each kind are among the extracted .",
+      "options": {
+        "A": "12",
+        "B": "15",
+        "C": "17",
+        "D": "19",
+        "E": "21"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3379",
+      "question": "3.20 can be expressed in terms of percentage as",
+      "options": {
+        "A": "3.20 %",
+        "B": "30.2 %",
+        "C": "320.00 %",
+        "D": "0.320 %",
+        "E": "none of these"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:58",
+      "question": "the average of the marks of 30 students in a class is 45 . if the marks of each student are doubled , find the new average ?",
+      "options": {
+        "A": "85",
+        "B": "77",
+        "C": "33",
+        "D": "90",
+        "E": "75"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:480",
+      "question": "express a speed of 90 kmph in meters per second ?",
+      "options": {
+        "A": "10 mps",
+        "B": "76 mps",
+        "C": "26 mps",
+        "D": "97 mps",
+        "E": "25 mps"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:874",
+      "question": "aarti can do a piece of work in 9 days . in how many days will she complete three time of work of same type ?",
+      "options": {
+        "A": "6 days",
+        "B": "18 days",
+        "C": "21 days",
+        "D": "27 days",
+        "E": "13 days"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4207",
+      "question": "how many prime numbers are between 25 / 3 and 84 / 6 ?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2993",
+      "question": "the h . c . f of two numbers is 23 and the other two factors of their l . c . m are 14 and 15 . the larger of the two numbers is :",
+      "options": {
+        "A": "338",
+        "B": "278",
+        "C": "345",
+        "D": "231",
+        "E": "121"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2226",
+      "question": "the simple form of the ratio 4 / 3 : 2 / 5 is ?",
+      "options": {
+        "A": "10 : 6",
+        "B": "10 : 3",
+        "C": "15 : 3",
+        "D": "25 : 3",
+        "E": "30 : 3"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:4393",
+      "question": "find the area of trapezium whose parallel sides are 20 cm and 18 cm long , and the distance between them is 10 cm ?",
+      "options": {
+        "A": "827 cm 2",
+        "B": "216 cm 2",
+        "C": "285 cm 2",
+        "D": "178 cm 2",
+        "E": "190 cm 2"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1516",
+      "question": "how many quarters are equal to 4 dollars ?",
+      "options": {
+        "A": "16",
+        "B": "8",
+        "C": "12",
+        "D": "9",
+        "E": "7"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:776",
+      "question": "a box contains 100 balls , numbered from 1 to 100 . if 3 balls are selected at random and with replacement from the box . if the 3 numbers on the balls selected contain two odd and one even . what is the probability r that the first ball picked up is odd numbered ?",
+      "options": {
+        "A": "0",
+        "B": "1 / 3",
+        "C": "1 / 2",
+        "D": "2 / 3",
+        "E": "1"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "probability",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1868",
+      "question": "the total age of a and b is 12 year more than the total age of b and c . c is how many years younger than a ?",
+      "options": {
+        "A": "12",
+        "B": "24",
+        "C": "data inadequate",
+        "D": "none of these",
+        "E": "34"
+      },
+      "answer": "A",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1739",
+      "question": "ravi and kavi start a business by investing â ‚ ¹ 2000 and â ‚ ¹ 72000 , respectively . find the ratio of their profits at the end of year .",
+      "options": {
+        "A": "2 : 36",
+        "B": "5 : 36",
+        "C": "7 : 36",
+        "D": "1 : 36",
+        "E": "3 : 36"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "gain",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3086",
+      "question": "find the area of trapezium whose parallel sides are 20 cm and 18 cm long , and the distance between them is 14 cm .",
+      "options": {
+        "A": "335 cm 2",
+        "B": "885 cm 2",
+        "C": "285 cm 2",
+        "D": "825 cm 2",
+        "E": "266 cm 2"
+      },
+      "answer": "E",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3974",
+      "question": "a slot machine in a las vegas casino has an average profit of $ 600 for each 8 - hour shift for the 5 days sunday through thursday , inclusive . if the average per - shift profit on friday and saturday is 25 % greater than on the other days of the week and the slot machine is in operation every hour of every day , what is the total weekly profit that the casino makes from the slot machine ?",
+      "options": {
+        "A": "a - 4500",
+        "B": "b - 9000",
+        "C": "c - 13500",
+        "D": "d - 15500",
+        "E": "e - 27000"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2031",
+      "question": "the ratio of two quantities is incorrect when written as 10 to 14 . how should this ratio be written ?",
+      "options": {
+        "A": "5 : 14",
+        "B": "10 : 7",
+        "C": "20 : 24",
+        "D": "5 : 7",
+        "E": "it can not be determined from the information given"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "other",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:3387",
+      "question": "a man fell in a 30 meter deep well , in one day he climbs 4 meters up and slips 3 meters down . how many days would it take for him to come out of the well ?",
+      "options": {
+        "A": "22",
+        "B": "46",
+        "C": "17",
+        "D": "27",
+        "E": "33"
+      },
+      "answer": "D",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:2040",
+      "question": "a student completes a 3 part exam as follows . the student completes sections a in 4 minutes and takes an equal time to complete the two remaining sections . what is the ratio of time spent on section c to section a if the total duration is 1 hour ?",
+      "options": {
+        "A": "10 : 3",
+        "B": "9 : 2",
+        "C": "7 : 1",
+        "D": "8 : 3",
+        "E": "11 : 2"
+      },
+      "answer": "C",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "physics",
+      "cohort": "new150"
+    },
+    {
+      "id": "dev:1152",
+      "question": "how many positive integer solutions does the equation 8 x + 2 y = 100 have ?",
+      "options": {
+        "A": "50",
+        "B": "84",
+        "C": "16",
+        "D": "35",
+        "E": "14"
+      },
+      "answer": "B",
+      "bucket": "1",
+      "operation_count": 1,
+      "category": "general",
+      "cohort": "new150"
+    }
+  ],
+  "previous_candidate_ids": [
+    "dev:219",
+    "dev:730",
+    "dev:2409",
+    "dev:3178",
+    "dev:150",
+    "dev:2279",
+    "dev:448",
+    "dev:2832",
+    "dev:3333",
+    "dev:3200",
+    "dev:2977",
+    "dev:1703",
+    "dev:2095",
+    "dev:47",
+    "dev:2695",
+    "dev:1740",
+    "dev:685",
+    "dev:101",
+    "dev:1517",
+    "dev:3189",
+    "dev:1338",
+    "dev:749",
+    "dev:261",
+    "dev:2727",
+    "dev:2559",
+    "dev:3463",
+    "dev:2407",
+    "dev:4274",
+    "dev:1984",
+    "dev:4023",
+    "dev:3412",
+    "dev:3433",
+    "dev:1252",
+    "dev:2041",
+    "dev:1757",
+    "dev:3557",
+    "dev:2401",
+    "dev:346",
+    "dev:2485",
+    "dev:1286",
+    "dev:4115"
+  ],
+  "previous_plan_sha256": "d995ef451a5e61ef028693de4fe6ef99b7180c29200117995096cb4f421e6c20"
+}
